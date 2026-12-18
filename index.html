@@ -44,12 +44,12 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .phone{user-select:all;font-weight:600;font-size:18px;text-align:center}
 .err{color:var(--bad);font-size:13px;min-height:1em}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav div{max-width:480px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:var(--mute);cursor:pointer;display:grid;justify-items:center;gap:2px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--brand);font-weight:600}
 </style>
-<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}</style></head><body>
+<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.stat b{font-size:22px}.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.arow .small{overflow-wrap:anywhere}.danger{background:var(--bad);color:#fff}</style></head><body>
 <div class="app">
 <header><span class="brand" id="brand"></span><select id="lang" aria-label="Language"><option value="0">O‘zbek</option><option value="1">Azərbaycan</option><option value="2">Türkçe</option><option value="3">Русский</option><option value="4">English</option></select></header>
 <main id="view"></main>
@@ -147,12 +147,13 @@ confirm:['E-pochtangizga tasdiqlash xati yuborildi. Havolani bosib, keyin kiring
 empty:['Hozircha e’lon yo‘q. Birinchisini siz joylang.','Hələ elan yoxdur. İlkini siz yerləşdirin.','Henüz ilan yok. İlkini siz ekleyin.','Объявлений пока нет. Разместите первое.','No listings yet. Be the first to post one.'],
 by:['E’lon egasi','Elan sahibi','İlan sahibi','Автор','Posted by']
 });
+T.admin=['Admin','Admin','Admin','Админ','Admin'];
 const C=window.QQ||{};
 const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key):null;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
 let lastErr='';const errTxt=e=>{lastErr=String((e&&(e.message||e.code))||e).slice(0,160)};
-let L=load('lang',0),user=null,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
+let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],err:''},rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
 const t=k=>T[k][L];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -169,6 +170,7 @@ ${reg?`<label>${t('you')}<input id="aname" maxlength="60" autocomplete="name"></
 <p class="err" id="err" role="alert"></p><button class="btn" id="asubmit">${t(reg?'reg':'login')}</button>
 <button type="button" class="btn ghost" data-act="mode">${t(reg?'toLogin':'toReg')}</button></form>`};
 const V={
+admin:()=>isAdmin?admView():V.home(),
 home:()=>`<section class="hero"><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>
 <h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
 <h3>${t('newest')}</h3>${listHtml(rows.slice(0,6),'empty')}`,
@@ -192,15 +194,37 @@ return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">�
 ${/^\w{4,32}$/.test(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
 <button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>
 <button class="btn ghost" id="${own?'del':'report'}">${t(own?'del':'report')}</button></div>`}};
-const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6'};
+async function refreshAdmin(){
+ if(!sb||!user){isAdmin=false;return}
+ try{const r=await sb.rpc('is_admin');isAdmin=r.data===true}catch{isAdmin=false}
+}
+async function loadAdmin(){
+ if(!sb||!isAdmin)return;
+ adm.err='';
+ try{
+  const [s,r]=await Promise.all([sb.rpc('admin_stats'),sb.from('reports').select('id,created_at,listing_id,listings(id,name,city,phone,person)').order('created_at',{ascending:false}).limit(300)]);
+  if(s.error)throw s.error;if(r.error)throw r.error;
+  adm.stats=s.data;adm.reports=r.data;
+  await fetchRows();
+ }catch(e){errTxt(e);adm.err=lastErr}
+ if(page==='admin')render();
+}
+function admView(){
+ const s=adm.stats||{},stat=(l,v)=>`<div class="stat"><span class="small">${l}</span><b>${v??'…'}</b></div>`;
+ const groups={};adm.reports.forEach(r=>{(groups[r.listing_id]=groups[r.listing_id]||{l:r.listings,n:0}).n++});
+ const rep=Object.entries(groups).map(([id,g])=>`<div class="arow"><b>${esc(g.l?.name||'(silinib)')}</b><span class="small">${g.n} şikayət · ${esc(g.l?.city||'')} · ${esc(g.l?.person||'')} · ${esc(g.l?.phone||'')}</span><div class="row"><button class="btn ghost" data-open="${esc(id)}">Bax</button><button class="btn ghost" data-act="adm-close" data-id="${esc(id)}">Şikayəti bağla</button></div><button class="btn danger" data-act="adm-del" data-id="${esc(id)}">Elanı sil</button></div>`).join('')||'<p class="note">Şikayət yoxdur.</p>';
+ const all=rows.map(i=>`<div class="arow"><b>${esc(i.name)}</b><span class="small">${esc(i.city)} · ${esc(i.person)} · ${esc(i.phone)} · ${new Date(i.created_at).toLocaleDateString()}</span><div class="row"><button class="btn ghost" data-open="${esc(i.id)}">Bax</button><button class="btn ghost" data-act="adm-del" data-id="${esc(i.id)}" style="color:var(--bad)">Sil</button></div></div>`).join('')||'<p class="note">Elan yoxdur.</p>';
+ return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}<h3>Şikayətlər</h3>${rep}<h3>Bütün elanlar (${rows.length})</h3>${all}</div>`
+}
+const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6',admin:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
 function render(){
  document.documentElement.lang=['uz','az','tr','ru','en'][L];
  $('brand').textContent=L===0?'QURILISH QAYTA':'QURİLİŞ QAYTA';
  $('lang').value=L;
  $('view').innerHTML=sb?V[page]():'<p class="note">Sayt hələ Supabase-ə qoşulmayıb: config.js faylında url və key boşdur.</p>';
- $('tabs').innerHTML=Object.keys(ICON).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}</button>`).join('');
+ $('tabs').innerHTML=Object.keys(ICON).filter(k=>k!=='admin'||isAdmin).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}</button>`).join('');
 }
-const go=p=>{page=p;render();scrollTo(0,0)};
+const go=p=>{page=p;render();scrollTo(0,0);if(p==='admin')loadAdmin()};
 async function fetchRows(){
  state='load';
  try{const r=await sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300);if(r.error)throw r.error;rows=r.data;state='ok'}catch(e){errTxt(e);state='err'}
@@ -213,7 +237,22 @@ document.addEventListener('click',async e=>{
  else if(b.dataset.open){prev=page;cur=b.dataset.open;go('detail')}
  else if(b.dataset.act==='retry'){state='load';render();fetchRows()}
  else if(b.dataset.act==='mode'){authMode=authMode==='reg'?'login':'reg';render()}
- else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;render()}
+ else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;isAdmin=false;if(page==='admin')page='home';render()}
+ else if(b.dataset.act==='adm-refresh'){loadAdmin()}
+ else if(b.dataset.act==='adm-close'){
+  b.disabled=true;
+  try{const r=await sb.from('reports').delete().eq('listing_id',b.dataset.id).select('id');if(r.error)throw r.error;await loadAdmin()}catch(e){errTxt(e);adm.err=lastErr;b.disabled=false;render()}
+ }
+ else if(b.dataset.act==='adm-del'){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Əminsən? Bir də bas';return}
+  b.disabled=true;const id=b.dataset.id,i=rows.find(x=>x.id===id);
+  try{
+   const r=await sb.from('listings').delete().eq('id',id).select('id');
+   if(r.error)throw r.error;if(!r.data||!r.data.length)throw {message:'Silmək olmadı (icazə yoxdur)'};
+   if(i){try{await sb.storage.from('photos').remove([i.img_path])}catch{}}
+   rows=rows.filter(x=>x.id!==id);await loadAdmin();
+  }catch(e){errTxt(e);adm.err=lastErr;b.disabled=false;render()}
+ }
  else if(b.id==='copy'){const n=b.dataset.num;getSelection().selectAllChildren(document.querySelector('.phone'));let ok=false;try{ok=document.execCommand('copy')}catch{}
   if(ok)b.textContent=t('copied');else if(navigator.clipboard)navigator.clipboard.writeText(n).then(()=>b.textContent=t('copied'),()=>{})}
  else if(b.id==='report'){b.disabled=true;try{const r=await sb.from('reports').insert({listing_id:cur});b.textContent=t(r.error?'netErr':'reported')}catch{b.textContent=t('netErr')}}
@@ -253,7 +292,7 @@ document.addEventListener('submit',async e=>{
    const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{name:v('aname'),phone:v('aphone'),tg:v('atg')}}}):await sb.auth.signInWithPassword({email,password:pass});
    if(r.error){show(reg?r.error.message:'authErr');btn.disabled=false;return}
    if(!r.data.session){show('confirm');btn.disabled=false;return}
-   user=r.data.session.user;render();
+   user=r.data.session.user;await refreshAdmin();render();
   }catch(e){errTxt(e);show('netErr');btn.disabled=false}
  }else if(e.target.id==='post'){
   if(posting)return;
@@ -273,7 +312,7 @@ document.addEventListener('submit',async e=>{
 (async()=>{
  render();
  if(!sb)return;
- try{const r=await sb.auth.getSession();user=r.data.session?.user||null;sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null})}catch{}
+ try{const r=await sb.auth.getSession();user=r.data.session?.user||null;await refreshAdmin();sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;setTimeout(async()=>{const was=isAdmin;await refreshAdmin();if(was!==isAdmin)render()},0)})}catch{}
  render();fetchRows();
 })();
 </script></body></html>
