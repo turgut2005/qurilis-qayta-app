@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f4c55">
+<title>Quriliş Qayta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+<style>
+/* phone column: top bar, one scrolling view, fixed bottom tabs */
+:root{--bg:#eef0ee;--card:#fff;--fg:#14282c;--mute:#5b6c6f;--line:#d5dbd9;--brand:#0f4c55;--on-brand:#fff;--hi:#f5b50a;--on-hi:#1d1a0c;--free:#1c7a46;--bad:#b3362b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1719;--card:#172326;--fg:#e8efee;--mute:#9db0b2;--line:#2b3b3f;--brand:#8ed0d6;--on-brand:#082a2f;--hi:#f5b50a;--on-hi:#1d1a0c;--free:#6fd19a;--bad:#ff8f83;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1719;--card:#172326;--fg:#e8efee;--mute:#9db0b2;--line:#2b3b3f;--brand:#8ed0d6;--on-brand:#082a2f;--hi:#f5b50a;--on-hi:#1d1a0c;--free:#6fd19a;--bad:#ff8f83;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif}
+.app{max-width:480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:96px}
+h1,h2,h3,.brand{font-family:Montserrat,Inter,sans-serif;margin:0;text-wrap:balance}
+h2{font-size:21px}h3{font-size:16px;margin:20px 0 10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:12px}
+.brand{font-size:18px;font-weight:800;color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px}
+header select{width:auto;padding:7px 8px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:13px;font-weight:600;background:var(--hi);color:var(--on-hi);cursor:pointer}
+.btn.alt{background:var(--brand);color:var(--on-brand)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--fg)}
+.hero{background:var(--brand);color:var(--on-brand);border-radius:16px;padding:20px 18px;display:grid;gap:12px}
+.hero h2{font-size:24px;line-height:1.2}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;cursor:pointer;font-size:11.5px;display:grid;gap:4px;justify-items:center;overflow-wrap:anywhere}
+.cat svg{width:40px;height:30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column}
+.pic{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line);display:block}
+.item div{padding:9px 10px;display:grid;gap:3px}
+.item b{font-size:13.5px;line-height:1.3}
+.price{font-weight:600;color:var(--brand)}.price.free{color:var(--free)}
+.small{font-size:12px;color:var(--mute)}
+.stack{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}label>*{color:var(--fg);font-size:15px}
+.check{display:flex;gap:8px;align-items:center;color:var(--fg)}.check input{width:auto}
+.detail .pic{border-radius:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+dt{color:var(--mute)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.note{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--mute)}
+.phone{user-select:all;font-weight:600;font-size:18px;text-align:center}
+.err{color:var(--bad);font-size:13px;min-height:1em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:var(--mute);cursor:pointer;display:grid;justify-items:center;gap:2px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--brand);font-weight:600}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}</style></head><body>
+<div class="app">
+<header><span class="brand" id="brand"></span><select id="lang" aria-label="Language"><option value="0">O‘zbek</option><option value="1">Azərbaycan</option><option value="2">Türkçe</option><option value="3">Русский</option><option value="4">English</option></select></header>
+<main id="view"></main>
+</div>
+<nav><div id="tabs"></div></nav>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const T={
+slogan:['Ortiqcha material — yangi imkon!','Artıq material deyil, yeni imkan!','Artan malzeme değil, yeni fırsat!','Не остатки, а новая возможность!','Not leftovers, a new opportunity!'],
+home:['Bosh sahifa','Ana səhifə','Ana sayfa','Главная','Home'],
+search:['Qidiruv','Axtarış','Arama','Поиск','Search'],
+add:['Joylash','Yerləşdir','İlan ver','Разместить','Post'],
+me:['Kabinet','Kabinet','Hesabım','Кабинет','Profile'],
+addBig:['Material joylash','Material yerləşdir','Malzeme ilanı ver','Разместить материал','Post a material'],
+findBig:['Material qidirish','Material axtar','Malzeme ara','Найти материал','Find materials'],
+cats:['Kategoriyalar','Kateqoriyalar','Kategoriler','Категории','Categories'],
+newest:['Yangi e’lonlar','Yeni elanlar','Yeni ilanlar','Новые объявления','New listings'],
+all:['Hammasi','Hamısı','Tümü','Все','All'],
+tile:['Kafel va metlax','Kafel və metlax','Fayans ve karo','Плитка','Tiles'],
+brick:['G‘isht va tosh','Kərpic və daş','Tuğla ve taş','Кирпич и камень','Brick, stone'],
+wood:['Yog‘och','Taxta','Ahşap','Дерево','Wood'],
+cement:['Sement, qorishma','Sement, qarışıq','Çimento, harç','Цемент, смеси','Cement, mixes'],
+paint:['Bo‘yoq','Boya','Boya','Краска','Paint'],
+pipe:['Santexnika','Santexnika','Tesisat','Сантехника','Plumbing'],
+door:['Eshik, deraza','Qapı, pəncərə','Kapı, pencere','Двери, окна','Doors, windows'],
+other:['Boshqa','Digər','Diğer','Другое','Other'],
+q:['Nima kerak?','Nə lazımdır?','Ne lazım?','Что нужно?','What do you need?'],
+cat:['Kategoriya','Kateqoriya','Kategori','Категория','Category'],
+city:['Shahar / tuman','Şəhər / rayon','Şehir / ilçe','Город / район','City / district'],
+max:['Eng yuqori narx (so‘m)','Maksimum qiymət (soʻm)','En yüksek fiyat (soʻm)','Макс. цена (сум)','Max price (UZS)'],
+onlyFree:['Faqat bepul','Yalnız pulsuz','Sadece ücretsiz','Только бесплатно','Free only'],
+free:['Bepul','Pulsuz','Ücretsiz','Бесплатно','Free'],
+sum:['so‘m','soʻm','soʻm','сум','UZS'],
+none:['Hech narsa topilmadi. Filtrlarni o‘zgartiring.','Heç nə tapılmadı. Filtrləri dəyişin.','Sonuç yok. Filtreleri değiştirin.','Ничего не найдено. Измените фильтры.','Nothing found. Change the filters.'],
+name:['Material nomi','Materialın adı','Malzemenin adı','Название материала','Material name'],
+photo:['Fotosurat','Foto','Fotoğraf','Фото','Photo'],
+qty:['Miqdori','Miqdarı','Miktar','Количество','Quantity'],
+unit:['O‘lchov','Ölçü vahidi','Birim','Единица','Unit'],
+pcs:['dona','ədəd','adet','шт.','pcs'],kg:['kg','kq','kg','кг','kg'],bag:['qop','kisə','torba','меш.','bags'],m2:['m²','m²','m²','м²','m²'],m:['metr','metr','metre','м','m'],
+cond:['Holati','Vəziyyəti','Durumu','Состояние','Condition'],
+new:['Yangi, ochilmagan','Yeni, açılmamış','Yeni, açılmamış','Новое, не вскрыто','New, unopened'],
+left:['Ta’mirdan ortgan','Təmirdən artıq qalan','Tadilattan artan','Остаток после ремонта','Left over from work'],
+used:['Ishlatilgan, yaroqli','İşlənmiş, yararlı','Kullanılmış, sağlam','Б/у, пригодно','Used, serviceable'],
+price:['Narxi (bo‘sh = bepul)','Qiymət (boş = pulsuz)','Fiyat (boş = ücretsiz)','Цена (пусто = бесплатно)','Price (empty = free)'],
+phone:['Telefon raqami','Telefon nömrəsi','Telefon numarası','Номер телефона','Phone number'],
+tg:['Telegram (ixtiyoriy)','Telegram (istəyə görə)','Telegram (isteğe bağlı)','Telegram (необязательно)','Telegram (optional)'],
+publish:['E’lonni joylash','Elanı yerləşdir','İlanı yayınla','Опубликовать','Publish listing'],
+req:['Nom, miqdor va fotosurat kiriting.','Ad, miqdar və foto əlavə edin.','Ad, miktar ve fotoğraf ekleyin.','Укажите название, количество и фото.','Add a name, quantity and photo.'],
+full:['Saqlash uchun joy yetmadi. Eski e’lonni o‘chiring.','Yaddaşda yer çatmır. Köhnə elanı silin.','Depolama dolu. Eski bir ilanı silin.','Нет места. Удалите старое объявление.','Storage is full. Delete an old listing.'],
+badImg:['Bu rasm ochilmadi.','Bu şəkil açılmadı.','Bu görsel açılamadı.','Не удалось открыть изображение.','That image could not be opened.'],
+reg:['Ro‘yxatdan o‘tish','Qeydiyyat','Kayıt ol','Регистрация','Sign up'],
+you:['Ismingiz','Adınız','Adınız','Ваше имя','Your name'],
+save:['Saqlash','Yadda saxla','Kaydet','Сохранить','Save'],
+regFirst:['E’lon joylash uchun avval ro‘yxatdan o‘ting.','Elan yerləşdirmək üçün əvvəlcə qeydiyyatdan keçin.','İlan vermek için önce kayıt olun.','Чтобы разместить объявление, сначала зарегистрируйтесь.','Sign up first to post a listing.'],
+regErr:['Ism va telefon raqamini kiriting.','Ad və telefon nömrəsini yazın.','Ad ve telefon numarası girin.','Введите имя и номер телефона.','Enter your name and phone number.'],
+mine:['Mening e’lonlarim','Mənim elanlarım','İlanlarım','Мои объявления','My listings'],
+noMine:['Hali e’lon yo‘q. Birinchisini joylang.','Hələ elan yoxdur. İlkini yerləşdirin.','Henüz ilan yok. İlkini ekleyin.','Объявлений пока нет. Разместите первое.','No listings yet. Post your first one.'],
+call:['Qo‘ng‘iroq qilish','Zəng et','Ara','Позвонить','Call'],
+write:['Telegramda yozish','Telegram-da yaz','Telegram’dan yaz','Написать в Telegram','Message on Telegram'],
+copy:['Raqamni nusxalash','Nömrəni kopyala','Numarayı kopyala','Скопировать номер','Copy number'],
+copied:['Nusxalandi','Kopyalandı','Kopyalandı','Скопировано','Copied'],
+back:['Orqaga','Geri','Geri','Назад','Back'],
+del:['O‘chirish','Sil','Sil','Удалить','Delete'],
+sure:['Rostdan o‘chirilsinmi? Yana bosing','Silinsin? Bir də basın','Silinsin mi? Tekrar basın','Удалить? Нажмите ещё раз','Delete? Tap again'],
+report:['Shikoyat qilish','Şikayət et','Şikayet et','Пожаловаться','Report listing'],
+reported:['Shikoyat yuborildi','Şikayət göndərildi','Şikayet gönderildi','Жалоба отправлена','Report sent'],
+demo:['Namuna e’lon: aloqa raqami haqiqiy emas.','Nümunə elan: əlaqə nömrəsi real deyil.','Örnek ilan: telefon gerçek değil.','Пример объявления: номер ненастоящий.','Example listing: the number is not real.'],
+proto:['Sinov versiyasi. E’lonlaringiz faqat shu qurilmada saqlanadi.','Sınaq versiyası. Elanlarınız yalnız bu cihazda saxlanır.','Deneme sürümü. İlanlarınız yalnız bu cihazda saklanır.','Прототип. Ваши объявления хранятся только на этом устройстве.','Prototype. Your listings are saved only on this device.'],
+example:['namuna','nümunə','örnek','пример','example']
+};
+const CATS=['tile','brick','wood','cement','paint','pipe','door','other'];
+const ART={
+tile:'<path fill="#3f8f9b" d="M6 4h23v23H6zM31 4h23v23H31zM6 29h23v23H6z"/><path fill="#f5b50a" d="M31 29h23v23H31z"/>',
+brick:'<path fill="#b9553a" d="M4 8h24v12H4zM31 8h25v12H31zM4 23h11v12H4zM18 23h24v12H18zM45 23h11v12H45zM4 38h24v12H4zM31 38h25v12H31z"/>',
+wood:'<path fill="#b98648" d="M4 9h52v11H4zM4 23h52v11H4zM4 37h52v11H4z"/><path stroke="#7a5326" stroke-width="2" fill="none" d="M10 15h20M26 29h24M8 43h30"/>',
+cement:'<path fill="#8b979a" d="M14 8h32l4 44H10z"/><path fill="#f5b50a" d="M15 24h30v12H15z"/>',
+paint:'<path fill="#8b979a" d="M12 18h36v34H12z"/><path fill="#3f8f9b" d="M12 18h36v9c-5 0-4 10-9 10s-3-10-9-10-6 6-10 6-3-6-8-6z"/><path fill="none" stroke="#8b979a" stroke-width="3" d="M14 18c4-16 28-16 32 0"/>',
+pipe:'<path fill="none" stroke="#3f8f9b" stroke-width="12" d="M4 16h26q10 0 10 10v28"/><path fill="#f5b50a" d="M10 8h7v16h-7zM32 40h16v7H32z"/>',
+door:'<path fill="#b98648" d="M15 3h30v50H15z"/><path fill="none" stroke="#7a5326" stroke-width="2" d="M20 9h20v16H20zM20 31h20v16H20z"/><circle fill="#f5b50a" cx="39" cy="29" r="3"/>',
+other:'<path fill="#8b979a" d="M8 20l22-12 22 12v24L30 54 8 44z"/><path fill="none" stroke="#fff" stroke-width="2" d="M8 20l22 11 22-11M30 31v23"/>'};
+const svg=(c,cls)=>`<svg ${cls?`class="${cls}"`:''} viewBox="0 0 60 56" aria-hidden="true">${ART[c]}</svg>`;
+const CITIES=['Farg‘ona','Marg‘ilon','Qo‘qon','Quvasoy','Rishton','Namangan','Andijon'];
+Object.assign(T,{
+email:['E-pochta','E-poçt','E-posta','Эл. почта','Email'],
+pass:['Parol (kamida 6 belgi)','Parol (ən azı 6 simvol)','Parola (en az 6 karakter)','Пароль (минимум 6 символов)','Password (min. 6 characters)'],
+login:['Kirish','Daxil ol','Giriş yap','Войти','Log in'],
+logout:['Chiqish','Çıxış','Çıkış yap','Выйти','Log out'],
+toLogin:['Akkauntim bor. Kirish','Hesabım var. Daxil ol','Hesabım var. Giriş yap','У меня есть аккаунт. Войти','I have an account. Log in'],
+toReg:['Yangi akkaunt yaratish','Yeni hesab yarat','Yeni hesap oluştur','Создать аккаунт','Create an account'],
+loading:['Yuklanmoqda…','Yüklənir…','Yükleniyor…','Загрузка…','Loading…'],
+netErr:['Internetga ulanib bo‘lmadi. Qayta urinib ko‘ring.','İnternetə qoşulmaq alınmadı. Yenidən cəhd edin.','İnternete bağlanılamadı. Tekrar deneyin.','Нет связи с интернетом. Попробуйте ещё раз.','Could not reach the internet. Try again.'],
+authErr:['E-pochta yoki parol noto‘g‘ri.','E-poçt və ya parol səhvdir.','E-posta veya parola hatalı.','Неверная почта или пароль.','Wrong email or password.'],
+confirm:['E-pochtangizga tasdiqlash xati yuborildi. Havolani bosib, keyin kiring.','E-poçtunuza təsdiq məktubu göndərildi. Linkə basın, sonra daxil olun.','E-postanıza onay bağlantısı gönderildi. Bağlantıya tıklayıp giriş yapın.','На почту отправлено письмо. Перейдите по ссылке и войдите.','A confirmation email was sent. Open the link, then log in.'],
+empty:['Hozircha e’lon yo‘q. Birinchisini siz joylang.','Hələ elan yoxdur. İlkini siz yerləşdirin.','Henüz ilan yok. İlkini siz ekleyin.','Объявлений пока нет. Разместите первое.','No listings yet. Be the first to post one.'],
+by:['E’lon egasi','Elan sahibi','İlan sahibi','Автор','Posted by']
+});
+const C=window.QQ||{};
+const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key):null;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
+let lastErr='';const errTxt=e=>{lastErr=String((e&&(e.message||e.code))||e).slice(0,160)};
+let L=load('lang',0),user=null,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
+const t=k=>T[k][L];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=i=>i.price>0?`${Number(i.price).toLocaleString('ru-RU')} ${t('sum')}`:t('free');
+const pic=i=>i.img_url?`<img class="pic" src="${esc(i.img_url)}" alt="" loading="lazy">`:svg(i.cat,'pic');
+const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}</span></div></button>`;
+const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}<br><small>${esc(lastErr)}</small></p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
+const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
+const results=()=>{const r=rows.filter(i=>(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||i.price<=+f.max)&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const authView=()=>{const reg=authMode==='reg';return `<form id="auth" class="stack" novalidate><h2>${t(reg?'reg':'login')}</h2>
+${reg?`<label>${t('you')}<input id="aname" maxlength="60" autocomplete="name"></label><label>${t('phone')}<input id="aphone" type="tel" maxlength="25" placeholder="+998 __ ___ __ __"></label><label>${t('tg')}<input id="atg" maxlength="40" placeholder="@username"></label>`:''}
+<label>${t('email')}<input id="aemail" type="email" autocomplete="email" inputmode="email"></label>
+<label>${t('pass')}<input id="apass" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>
+<p class="err" id="err" role="alert"></p><button class="btn" id="asubmit">${t(reg?'reg':'login')}</button>
+<button type="button" class="btn ghost" data-act="mode">${t(reg?'toLogin':'toReg')}</button></form>`};
+const V={
+home:()=>`<section class="hero"><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>
+<h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
+<h3>${t('newest')}</h3>${listHtml(rows.slice(0,6),'empty')}`,
+search:()=>`<div class="stack"><input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
+<div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${opts(CITIES,f.city)}</select></label></div>
+<label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div></div>`,
+add:()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`:`<form id="post" class="stack" novalidate><h2>${t('addBig')}</h2>
+<label>${t('photo')}<input id="pimg" type="file" accept="image/*"></label><img class="pic" id="prevImg" alt="" ${draftUrl?`src="${draftUrl}"`:'hidden'} style="border-radius:12px">
+<label>${t('name')}<input id="pname" maxlength="60"></label>
+<label>${t('cat')}<select id="pcat">${opts(CATS,'tile',true)}</select></label>
+<div class="row"><label>${t('qty')}<input id="pqty" type="number" min="1" inputmode="numeric"></label><label>${t('unit')}<select id="punit">${opts(['pcs','kg','bag','m2','m'],'pcs',true)}</select></label></div>
+<label>${t('cond')}<select id="pcond">${opts(['new','left','used'],'left',true)}</select></label>
+<label>${t('city')}<select id="pcity">${opts(CITIES)}</select></label>
+<label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label>
+<p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
+me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}</h2><p class="small">${esc(user.email)}</p><button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
+detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
+return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${pic(i)}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
+<dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}</dd></dl>
+<div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
+${/^\w{4,32}$/.test(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
+<button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>
+<button class="btn ghost" id="${own?'del':'report'}">${t(own?'del':'report')}</button></div>`}};
+const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6'};
+function render(){
+ document.documentElement.lang=['uz','az','tr','ru','en'][L];
+ $('brand').textContent=L===0?'QURILISH QAYTA':'QURİLİŞ QAYTA';
+ $('lang').value=L;
+ $('view').innerHTML=sb?V[page]():'<p class="note">Sayt hələ Supabase-ə qoşulmayıb: config.js faylında url və key boşdur.</p>';
+ $('tabs').innerHTML=Object.keys(ICON).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}</button>`).join('');
+}
+const go=p=>{page=p;render();scrollTo(0,0)};
+async function fetchRows(){
+ state='load';
+ try{const r=await sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300);if(r.error)throw r.error;rows=r.data;state='ok'}catch(e){errTxt(e);state='err'}
+ if(['home','search','me'].includes(page))render();
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){if(b.dataset.go==='add'){draftBlob=null;draftUrl=''}go(b.dataset.go)}
+ else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:'',max:'',free:false};go('search')}
+ else if(b.dataset.open){prev=page;cur=b.dataset.open;go('detail')}
+ else if(b.dataset.act==='retry'){state='load';render();fetchRows()}
+ else if(b.dataset.act==='mode'){authMode=authMode==='reg'?'login':'reg';render()}
+ else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;render()}
+ else if(b.id==='copy'){const n=b.dataset.num;getSelection().selectAllChildren(document.querySelector('.phone'));let ok=false;try{ok=document.execCommand('copy')}catch{}
+  if(ok)b.textContent=t('copied');else if(navigator.clipboard)navigator.clipboard.writeText(n).then(()=>b.textContent=t('copied'),()=>{})}
+ else if(b.id==='report'){b.disabled=true;try{const r=await sb.from('reports').insert({listing_id:cur});b.textContent=t(r.error?'netErr':'reported')}catch{b.textContent=t('netErr')}}
+ else if(b.id==='del'){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}
+  b.disabled=true;const i=rows.find(x=>x.id===cur);
+  try{const r=await sb.from('listings').delete().eq('id',cur);if(r.error)throw r.error;try{await sb.storage.from('photos').remove([i.img_path])}catch{}rows=rows.filter(x=>x.id!==cur);go('me')}catch{b.disabled=false;b.textContent=t('netErr')}
+ }
+});
+document.addEventListener('input',e=>{
+ const k={fq:'q',fcat:'cat',fcity:'city',fmax:'max',ffree:'free'}[e.target.id];
+ if(k){f[k]=k==='free'?e.target.checked:e.target.value;$('res').innerHTML=results()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='lang'){
+  const keep=[...$('view').querySelectorAll('input:not([type=file]),select')].map(x=>[x.id,x.value]);
+  L=+e.target.value;store('lang',L);render();
+  keep.forEach(([id,v])=>{if(id&&$(id))$(id).value=v});
+ }
+ if(e.target.id==='pimg'&&e.target.files[0]){
+  const url=URL.createObjectURL(e.target.files[0]),im=new Image();
+  im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+   c.toBlob(bl=>{if(!bl){$('err').textContent=t('badImg');return}draftBlob=bl;if(draftUrl)URL.revokeObjectURL(draftUrl);draftUrl=URL.createObjectURL(bl);$('prevImg').src=draftUrl;$('prevImg').hidden=false},'image/jpeg',.72)};
+  im.onerror=()=>{$('err').textContent=t('badImg')};
+  im.src=url;
+ }
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();if(!sb)return;
+ const v=id=>$(id).value.trim(),show=k=>{$('err').textContent=T[k]?t(k)+(k==='netErr'&&lastErr?' ['+lastErr+']':''):k};
+ if(e.target.id==='auth'){
+  const email=v('aemail'),pass=$('apass').value,reg=authMode==='reg';
+  if(!email.includes('@')||pass.length<6){show('authErr');return}
+  if(reg&&(!v('aname')||v('aphone').replace(/\D/g,'').length<7)){show('regErr');return}
+  const btn=$('asubmit');btn.disabled=true;
+  try{
+   const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{name:v('aname'),phone:v('aphone'),tg:v('atg')}}}):await sb.auth.signInWithPassword({email,password:pass});
+   if(r.error){show(reg?r.error.message:'authErr');btn.disabled=false;return}
+   if(!r.data.session){show('confirm');btn.disabled=false;return}
+   user=r.data.session.user;render();
+  }catch(e){errTxt(e);show('netErr');btn.disabled=false}
+ }else if(e.target.id==='post'){
+  if(posting)return;
+  if(!v('pname')||!(+v('pqty')>0)||!draftBlob){show('req');return}
+  posting=true;const btn=e.target.querySelector('.btn');btn.disabled=true;
+  const meta=user.user_metadata||{},path=`${user.id}/${Date.now()}.jpg`;
+  try{
+   const up=await sb.storage.from('photos').upload(path,draftBlob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+   const url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+   const ins=await sb.from('listings').insert({cat:v('pcat'),name:v('pname'),qty:+v('pqty'),unit:v('punit'),cond:v('pcond'),city:v('pcity'),price:Math.max(0,Math.round(+v('pprice')||0)),img_url:url,img_path:path,person:meta.name||'',phone:meta.phone||'',tg:meta.tg||''}).select().single();
+   if(ins.error){try{await sb.storage.from('photos').remove([path])}catch{}throw ins.error}
+   rows=[ins.data,...rows];draftBlob=null;draftUrl='';prev='me';cur=ins.data.id;go('detail');
+  }catch(e){errTxt(e);if($('err'))show('netErr');if(btn)btn.disabled=false}
+  posting=false;
+ }
+});
+(async()=>{
+ render();
+ if(!sb)return;
+ try{const r=await sb.auth.getSession();user=r.data.session?.user||null;sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null})}catch{}
+ render();fetchRows();
+})();
+</script></body></html>
