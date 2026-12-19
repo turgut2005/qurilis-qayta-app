@@ -49,7 +49,7 @@ nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--brand);font-weight:600}
 </style>
-<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.stat b{font-size:22px}.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.arow .small{overflow-wrap:anywhere}.danger{background:var(--bad);color:#fff}</style></head><body>
+<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.stat b{font-size:22px}.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.arow .small{overflow-wrap:anywhere}.danger{background:var(--bad);color:#fff}.tick{width:1.1em;height:1.1em;vertical-align:-.2em;margin-left:4px;flex:none}.urow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.urow .small{overflow-wrap:anywhere}</style></head><body>
 <div class="app">
 <header><span class="brand" id="brand"></span><select id="lang" aria-label="Language"><option value="0">O‘zbek</option><option value="1">Azərbaycan</option><option value="2">Türkçe</option><option value="3">Русский</option><option value="4">English</option></select></header>
 <main id="view"></main>
@@ -153,13 +153,14 @@ const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key):null
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
 let lastErr='';const errTxt=e=>{lastErr=String((e&&(e.message||e.code))||e).slice(0,160)};
-let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],err:''},rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
+let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
 const t=k=>T[k][L];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tick=id=>vset.has(id)?'<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Mavi tik"><title>Mavi tik</title><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
 const money=i=>i.price>0?`${Number(i.price).toLocaleString('ru-RU')} ${t('sum')}`:t('free');
 const pic=i=>i.img_url?`<img class="pic" src="${esc(i.img_url)}" alt="" loading="lazy">`:svg(i.cat,'pic');
-const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}</span></div></button>`;
+const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}</span></div></button>`;
 const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}<br><small>${esc(lastErr)}</small></p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
 const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
 const results=()=>{const r=rows.filter(i=>(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||i.price<=+f.max)&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
@@ -186,10 +187,10 @@ add:()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView
 <label>${t('city')}<select id="pcity">${opts(CITIES)}</select></label>
 <label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label>
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
-me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}</h2><p class="small">${esc(user.email)}</p><button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
+me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p><button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
 detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
 return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${pic(i)}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
-<dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}</dd></dl>
+<dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}${tick(i.owner)}</dd></dl>
 <div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
 ${/^\w{4,32}$/.test(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
 <button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>
@@ -202,9 +203,9 @@ async function loadAdmin(){
  if(!sb||!isAdmin)return;
  adm.err='';
  try{
-  const [s,r]=await Promise.all([sb.rpc('admin_stats'),sb.from('reports').select('id,created_at,listing_id,listings(id,name,city,phone,person)').order('created_at',{ascending:false}).limit(300)]);
-  if(s.error)throw s.error;if(r.error)throw r.error;
-  adm.stats=s.data;adm.reports=r.data;
+  const [s,r,u]=await Promise.all([sb.rpc('admin_stats'),sb.from('reports').select('id,created_at,listing_id,listings(id,name,city,phone,person)').order('created_at',{ascending:false}).limit(300),sb.rpc('admin_users')]);
+  if(s.error)throw s.error;if(r.error)throw r.error;if(u.error)throw u.error;
+  adm.stats=s.data;adm.reports=r.data;adm.users=u.data||[];
   await fetchRows();
  }catch(e){errTxt(e);adm.err=lastErr}
  if(page==='admin')render();
@@ -213,8 +214,9 @@ function admView(){
  const s=adm.stats||{},stat=(l,v)=>`<div class="stat"><span class="small">${l}</span><b>${v??'…'}</b></div>`;
  const groups={};adm.reports.forEach(r=>{(groups[r.listing_id]=groups[r.listing_id]||{l:r.listings,n:0}).n++});
  const rep=Object.entries(groups).map(([id,g])=>`<div class="arow"><b>${esc(g.l?.name||'(silinib)')}</b><span class="small">${g.n} şikayət · ${esc(g.l?.city||'')} · ${esc(g.l?.person||'')} · ${esc(g.l?.phone||'')}</span><div class="row"><button class="btn ghost" data-open="${esc(id)}">Bax</button><button class="btn ghost" data-act="adm-close" data-id="${esc(id)}">Şikayəti bağla</button></div><button class="btn danger" data-act="adm-del" data-id="${esc(id)}">Elanı sil</button></div>`).join('')||'<p class="note">Şikayət yoxdur.</p>';
+ const usr=(adm.users||[]).map(u=>`<div class="urow"><b>${esc(u.name||'(adsız)')}${u.verified?tick(u.id)||'<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</b><span class="small">${esc(u.email)} · ${esc(u.phone)} · ${new Date(u.created_at).toLocaleDateString()} · ${u.listings} elan</span><button class="btn ${u.verified?'ghost':''}" data-act="adm-tick" data-id="${esc(u.id)}" data-v="${u.verified?0:1}">${u.verified?'Mavi tiki al':'Mavi tik ver'}</button></div>`).join('')||'<p class="note">İstifadəçi yoxdur.</p>';
  const all=rows.map(i=>`<div class="arow"><b>${esc(i.name)}</b><span class="small">${esc(i.city)} · ${esc(i.person)} · ${esc(i.phone)} · ${new Date(i.created_at).toLocaleDateString()}</span><div class="row"><button class="btn ghost" data-open="${esc(i.id)}">Bax</button><button class="btn ghost" data-act="adm-del" data-id="${esc(i.id)}" style="color:var(--bad)">Sil</button></div></div>`).join('')||'<p class="note">Elan yoxdur.</p>';
- return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}<h3>Şikayətlər</h3>${rep}<h3>Bütün elanlar (${rows.length})</h3>${all}</div>`
+ return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}<h3>İstifadəçilər (${(adm.users||[]).length})</h3>${usr}<h3>Şikayətlər</h3>${rep}<h3>Bütün elanlar (${rows.length})</h3>${all}</div>`
 }
 const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6',admin:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
 function render(){
@@ -227,7 +229,7 @@ function render(){
 const go=p=>{page=p;render();scrollTo(0,0);if(p==='admin')loadAdmin()};
 async function fetchRows(){
  state='load';
- try{const r=await sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300);if(r.error)throw r.error;rows=r.data;state='ok'}catch(e){errTxt(e);state='err'}
+ try{const [r,v]=await Promise.all([sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300),sb.from('verified_users').select('user_id')]);if(r.error)throw r.error;rows=r.data;if(!v.error)vset=new Set(v.data.map(x=>x.user_id));state='ok'}catch(e){errTxt(e);state='err'}
  if(['home','search','me'].includes(page))render();
 }
 document.addEventListener('click',async e=>{
@@ -239,6 +241,10 @@ document.addEventListener('click',async e=>{
  else if(b.dataset.act==='mode'){authMode=authMode==='reg'?'login':'reg';render()}
  else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;isAdmin=false;if(page==='admin')page='home';render()}
  else if(b.dataset.act==='adm-refresh'){loadAdmin()}
+ else if(b.dataset.act==='adm-tick'){
+  b.disabled=true;
+  try{const r=await sb.rpc('admin_set_verified',{uid:b.dataset.id,val:b.dataset.v==='1'});if(r.error)throw r.error;await loadAdmin()}catch(e){errTxt(e);adm.err=lastErr;b.disabled=false;render()}
+ }
  else if(b.dataset.act==='adm-close'){
   b.disabled=true;
   try{const r=await sb.from('reports').delete().eq('listing_id',b.dataset.id).select('id');if(r.error)throw r.error;await loadAdmin()}catch(e){errTxt(e);adm.err=lastErr;b.disabled=false;render()}
