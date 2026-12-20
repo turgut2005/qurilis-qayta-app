@@ -80,7 +80,8 @@ other:['Boshqa','Digər','Diğer','Другое','Other'],
 q:['Nima kerak?','Nə lazımdır?','Ne lazım?','Что нужно?','What do you need?'],
 cat:['Kategoriya','Kateqoriya','Kategori','Категория','Category'],
 city:['Shahar / tuman','Şəhər / rayon','Şehir / ilçe','Город / район','City / district'],
-max:['Eng yuqori narx (so‘m)','Maksimum qiymət (soʻm)','En yüksek fiyat (soʻm)','Макс. цена (сум)','Max price (UZS)'],
+max:['Eng yuqori narx','Maksimum qiymət','En yüksek fiyat','Макс. цена','Max price'],
+currency:['Valyuta','Valyuta','Para birimi','Валюта','Currency'],
 onlyFree:['Faqat bepul','Yalnız pulsuz','Sadece ücretsiz','Только бесплатно','Free only'],
 free:['Bepul','Pulsuz','Ücretsiz','Бесплатно','Free'],
 sum:['so‘m','soʻm','soʻm','сум','UZS'],
@@ -96,6 +97,13 @@ left:['Ta’mirdan ortgan','Təmirdən artıq qalan','Tadilattan artan','Ост�
 used:['Ishlatilgan, yaroqli','İşlənmiş, yararlı','Kullanılmış, sağlam','Б/у, пригодно','Used, serviceable'],
 price:['Narxi (bo‘sh = bepul)','Qiymət (boş = pulsuz)','Fiyat (boş = ücretsiz)','Цена (пусто = бесплатно)','Price (empty = free)'],
 phone:['Telefon raqami','Telefon nömrəsi','Telefon numarası','Номер телефона','Phone number'],
+wa:['Bu raqamda WhatsApp bor','Bu nömrədə WhatsApp var','Bu numarada WhatsApp var','На этом номере есть WhatsApp','This number has WhatsApp'],
+tgHint:['Faqat o‘zingizning nomingiz. Telegramingiz yo‘q bo‘lsa, bo‘sh qoldiring.','Yalnız öz istifadəçi adınız. Telegramınız yoxdursa, boş buraxın.','Yalnızca kendi kullanıcı adınız. Telegramınız yoksa boş bırakın.','Только ваше имя пользователя. Если Telegram нет, оставьте пустым.','Only your own username. Leave empty if you do not use Telegram.'],
+tgBad:['Telegram nomi noto‘g‘ri: 5–32 belgi, lotin harflari, raqam yoki _.','Telegram adı səhvdir: 5–32 simvol, latın hərfləri, rəqəm və ya _.','Telegram adı hatalı: 5–32 karakter, Latin harf, rakam veya _.','Неверное имя Telegram: 5–32 символа, латиница, цифры или _.','Invalid Telegram username: 5–32 characters, Latin letters, digits or _.'],
+waBtn:['WhatsApp orqali yozish','WhatsApp ilə yaz','WhatsApp’tan yaz','Написать в WhatsApp','Message on WhatsApp'],
+editProf:['Aloqa ma’lumotlarim','Əlaqə məlumatlarım','İletişim bilgilerim','Мои контактные данные','My contact details'],
+profNote:['Yangi e’lonlarda shu ma’lumotlar ko‘rsatiladi. Eski e’lonlar o‘zgarmaydi.','Yeni elanlarda bu məlumatlar göstərilir. Köhnə elanlar dəyişmir.','Yeni ilanlarda bu bilgiler gösterilir. Eski ilanlar değişmez.','В новых объявлениях будут эти данные. Старые не меняются.','New listings use these details. Existing listings stay as they are.'],
+saved2:['Saqlandi','Yadda saxlandı','Kaydedildi','Сохранено','Saved'],
 tg:['Telegram (ixtiyoriy)','Telegram (istəyə görə)','Telegram (isteğe bağlı)','Telegram (необязательно)','Telegram (optional)'],
 publish:['E’lonni joylash','Elanı yerləşdir','İlanı yayınla','Опубликовать','Publish listing'],
 req:['Nom, miqdor va fotosurat kiriting.','Ad, miqdar və foto əlavə edin.','Ad, miktar ve fotoğraf ekleyin.','Укажите название, количество и фото.','Add a name, quantity and photo.'],
@@ -161,21 +169,28 @@ const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key):null
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
 let lastErr='';const errTxt=e=>{lastErr=String((e&&(e.message||e.code))||e).slice(0,160)};
-let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),stats={done:0,active:0},hashDone=false,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
+let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),stats={done:0,active:0},hashDone=false,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',cur:'',free:false};
 const t=k=>T[k][L];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tick=id=>vset.has(id)?'<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Mavi tik"><title>Mavi tik</title><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
-const money=i=>i.price>0?`${Number(i.price).toLocaleString('ru-RU')} ${t('sum')}`:t('free');
+const CURS=['UZS','AZN','TRY','RUB','USD','GBP'],SYM={AZN:'₼',TRY:'₺',RUB:'₽',USD:'$',GBP:'£'};
+const csym=c=>(!c||c==='UZS')?t('sum'):(SYM[c]||c);
+const defCur=()=>{const c=load('cur',null);return CURS.includes(c)?c:['UZS','AZN','TRY','RUB','USD'][L]};
+const curOpts=sel=>CURS.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c} · ${csym(c)}</option>`).join('');
+const money=i=>i.price>0?`${Number(i.price).toLocaleString('ru-RU')} ${csym(i.currency)}`:t('free');
 const pic=i=>i.img_url?`<img class="pic" src="${esc(i.img_url)}" alt="" loading="lazy">`:svg(i.cat,'pic');
 const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}${i.done?` <span class="badge">${t('doneBadge')}</span>`:''}</span></div></button>`;
 const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}<br><small>${esc(lastErr)}</small></p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
 const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
-const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||i.price<=+f.max)&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||!(i.price>0)||((i.currency||'UZS')===(f.cur||defCur())&&i.price<=+f.max))&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
+const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
+const contactFields=(p,m)=>`<label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 __ ___ __ __"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
 const shareUrl=i=>location.origin+location.pathname+'#e-'+i.id;
 const tgLink=i=>`<a class="btn ghost" href="https://t.me/share/url?url=${encodeURIComponent(shareUrl(i))}&text=${encodeURIComponent(i.name+' — Qurilish Qayta')}" target="_blank" rel="noopener">${t('tgShare')}</a>`;
 const authView=()=>{const reg=authMode==='reg';return `<form id="auth" class="stack" novalidate><h2>${t(reg?'reg':'login')}</h2>
-${reg?`<label>${t('you')}<input id="aname" maxlength="60" autocomplete="name"></label><label>${t('phone')}<input id="aphone" type="tel" maxlength="25" placeholder="+998 __ ___ __ __"></label><label>${t('tg')}<input id="atg" maxlength="40" placeholder="@username"></label>`:''}
+${reg?contactFields('a',{}):''}
 <label>${t('email')}<input id="aemail" type="email" autocomplete="email" inputmode="email"></label>
 <label>${t('pass')}<input id="apass" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>
 <p class="err" id="err" role="alert"></p><button class="btn" id="asubmit">${t(reg?'reg':'login')}</button>
@@ -187,7 +202,7 @@ home:()=>`<section class="hero"><h2>${t('slogan')}</h2><button class="btn" data-
 <h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done).slice(0,6),'empty')}`,
 search:()=>`<div class="stack"><input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
 <div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${opts(CITIES,f.city)}</select></label></div>
-<label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div></div>`,
+<div class="row"><label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label>${t('currency')}<select id="fcur">${curOpts(f.cur||defCur())}</select></label></div><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div></div>`,
 add:()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`:`<form id="post" class="stack" novalidate><h2>${t('addBig')}</h2>
 <label>${t('photo')}<input id="pimg" type="file" accept="image/*"></label><img class="pic" id="prevImg" alt="" ${draftUrl?`src="${draftUrl}"`:'hidden'} style="border-radius:12px">
 <label>${t('name')}<input id="pname" maxlength="60"></label>
@@ -195,15 +210,15 @@ add:()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView
 <div class="row"><label>${t('qty')}<input id="pqty" type="number" min="1" inputmode="numeric"></label><label>${t('unit')}<select id="punit">${opts(['pcs','kg','bag','m2','m'],'pcs',true)}</select></label></div>
 <label>${t('cond')}<select id="pcond">${opts(['new','left','used'],'left',true)}</select></label>
 <label>${t('city')}<select id="pcity">${opts(CITIES)}</select></label>
-<label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label>
-${isAdmin?`<div class="adminbox"><b>Admin: başqası üçün elan</b><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label>Satıcının Telegram-ı<input id="ptg"></label></div>`:''}
+<div class="row"><label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="pcurrency">${curOpts(defCur())}</select></label></div>
+${isAdmin?`<div class="adminbox"><b>Admin: başqası üçün elan</b><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label class="check"><input id="pwa" type="checkbox">Bu nömrədə WhatsApp var</label><label>Satıcının Telegram-ı (boş ola bilər)<input id="ptg"></label></div>`:''}
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
-me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p><button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
+me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p><button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('editProf')}</h3><form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
 detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
 return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${pic(i)}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
 <dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}${tick(i.owner)}</dd></dl>
 ${i.done?`<p class="note">${t('doneNote')}</p>`:''}${i.done&&!own?'':`<div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
-${/^\w{4,32}$/.test(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
+${i.wa&&waNum(i.phone).length>=9?`<a class="btn alt" href="https://wa.me/${waNum(i.phone)}" target="_blank" rel="noopener">${t('waBtn')}</a>`:''}${tgOk(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
 <button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>`}
 <button class="btn ghost" id="share" data-id="${esc(i.id)}">${t('share')}</button>${tgLink(i)}
 ${own?`<button class="btn alt" data-act="done">${t(i.done?'reopen':'doneBtn')}</button>`:''}
@@ -256,7 +271,7 @@ addEventListener('hashchange',openHash);
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){if(b.dataset.go==='add'){draftBlob=null;draftUrl=''}go(b.dataset.go)}
- else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:'',max:'',free:false};go('search')}
+ else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:'',max:'',cur:'',free:false};go('search')}
  else if(b.dataset.open){prev=page;cur=b.dataset.open;go('detail')}
  else if(b.dataset.act==='retry'){state='load';render();fetchRows()}
  else if(b.dataset.act==='mode'){authMode=authMode==='reg'?'login':'reg';render()}
@@ -299,7 +314,7 @@ document.addEventListener('click',async e=>{
  }
 });
 document.addEventListener('input',e=>{
- const k={fq:'q',fcat:'cat',fcity:'city',fmax:'max',ffree:'free'}[e.target.id];
+ const k={fq:'q',fcat:'cat',fcity:'city',fmax:'max',fcur:'cur',ffree:'free'}[e.target.id];
  if(k){f[k]=k==='free'?e.target.checked:e.target.value;$('res').innerHTML=results()}
 });
 document.addEventListener('change',e=>{
@@ -323,26 +338,33 @@ document.addEventListener('submit',async e=>{
   const email=v('aemail'),pass=$('apass').value,reg=authMode==='reg';
   if(!email.includes('@')||pass.length<6){show('authErr');return}
   if(reg&&(!v('aname')||v('aphone').replace(/\D/g,'').length<7)){show('regErr');return}
+  if(reg&&tgClean(v('atg'))&&!tgOk(tgClean(v('atg')))){show('tgBad');return}
   const btn=$('asubmit');btn.disabled=true;
   try{
-   const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{name:v('aname'),phone:v('aphone'),tg:v('atg')}}}):await sb.auth.signInWithPassword({email,password:pass});
+   const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{name:v('aname'),phone:v('aphone'),tg:tgClean(v('atg')),wa:$('awa').checked}}}):await sb.auth.signInWithPassword({email,password:pass});
    if(r.error){show(reg?r.error.message:'authErr');btn.disabled=false;return}
    if(!r.data.session){show('confirm');btn.disabled=false;return}
    user=r.data.session.user;await refreshAdmin();render();
   }catch(e){errTxt(e);show('netErr');btn.disabled=false}
+ }else if(e.target.id==='prof'){
+  if(!v('uname')||v('uphone').replace(/\D/g,'').length<7){show('regErr');return}
+  if(tgClean(v('utg'))&&!tgOk(tgClean(v('utg')))){show('tgBad');return}
+  const btn=e.target.querySelector('.btn');btn.disabled=true;
+  try{const r=await sb.auth.updateUser({data:{name:v('uname'),phone:v('uphone'),tg:tgClean(v('utg')),wa:$('uwa').checked}});if(r.error)throw r.error;if(r.data&&r.data.user)user=r.data.user;render();$('err').textContent=t('saved2')}catch(er){errTxt(er);show('netErr');btn.disabled=false}
  }else if(e.target.id==='post'){
   if(posting)return;
   if(!v('pname')||!(+v('pqty')>0)||!draftBlob){show('req');return}
   const behalf=isAdmin&&$('pperson')&&v('pperson');
   if(behalf&&v('pphone').replace(/\D/g,'').length<7){show('regErr');return}
+  if(behalf&&tgClean(v('ptg'))&&!tgOk(tgClean(v('ptg')))){show('tgBad');return}
   posting=true;const btn=e.target.querySelector('.btn');btn.disabled=true;
-  const meta=behalf?{name:v('pperson'),phone:v('pphone'),tg:v('ptg')}:(user.user_metadata||{}),path=`${user.id}/${Date.now()}.jpg`;
+  const meta=behalf?{name:v('pperson'),phone:v('pphone'),tg:tgClean(v('ptg')),wa:$('pwa').checked}:(user.user_metadata||{}),path=`${user.id}/${Date.now()}.jpg`;
   try{
    const up=await sb.storage.from('photos').upload(path,draftBlob,{contentType:'image/jpeg'});if(up.error)throw up.error;
    const url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
-   const ins=await sb.from('listings').insert({cat:v('pcat'),name:v('pname'),qty:+v('pqty'),unit:v('punit'),cond:v('pcond'),city:v('pcity'),price:Math.max(0,Math.round(+v('pprice')||0)),img_url:url,img_path:path,person:meta.name||'',phone:meta.phone||'',tg:meta.tg||''}).select().single();
+   const ins=await sb.from('listings').insert({cat:v('pcat'),name:v('pname'),qty:+v('pqty'),unit:v('punit'),cond:v('pcond'),city:v('pcity'),price:Math.max(0,Math.round(+v('pprice')||0)),currency:CURS.includes(v('pcurrency'))?v('pcurrency'):'UZS',img_url:url,img_path:path,person:meta.name||'',phone:meta.phone||'',tg:tgOk(tgClean(meta.tg))?tgClean(meta.tg):'',wa:meta.wa===true}).select().single();
    if(ins.error){try{await sb.storage.from('photos').remove([path])}catch{}throw ins.error}
-   rows=[ins.data,...rows];draftBlob=null;draftUrl='';prev='me';cur=ins.data.id;go('detail');
+   store('cur',v('pcurrency'));rows=[ins.data,...rows];draftBlob=null;draftUrl='';prev='me';cur=ins.data.id;go('detail');
   }catch(e){errTxt(e);if($('err'))show('netErr');if(btn)btn.disabled=false}
   posting=false;
  }
