@@ -49,7 +49,7 @@ nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--brand);font-weight:600}
 </style>
-<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.stat b{font-size:22px}.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.arow .small{overflow-wrap:anywhere}.danger{background:var(--bad);color:#fff}.tick{width:1.1em;height:1.1em;vertical-align:-.2em;margin-left:4px;flex:none}.urow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.urow .small{overflow-wrap:anywhere}</style></head><body>
+<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.stat b{font-size:22px}.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.arow .small{overflow-wrap:anywhere}.danger{background:var(--bad);color:#fff}.tick{width:1.1em;height:1.1em;vertical-align:-.2em;margin-left:4px;flex:none}.urow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.urow .small{overflow-wrap:anywhere}.badge{display:inline-block;background:var(--free);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:600}.impact{margin:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute)}.impact b{font-size:20px;color:var(--free)}.adminbox{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}</style></head><body>
 <div class="app">
 <header><span class="brand" id="brand"></span><select id="lang" aria-label="Language"><option value="0">O‘zbek</option><option value="1">Azərbaycan</option><option value="2">Türkçe</option><option value="3">Русский</option><option value="4">English</option></select></header>
 <main id="view"></main>
@@ -112,6 +112,14 @@ call:['Qo‘ng‘iroq qilish','Zəng et','Ara','Позвонить','Call'],
 write:['Telegramda yozish','Telegram-da yaz','Telegram’dan yaz','Написать в Telegram','Message on Telegram'],
 copy:['Raqamni nusxalash','Nömrəni kopyala','Numarayı kopyala','Скопировать номер','Copy number'],
 copied:['Nusxalandi','Kopyalandı','Kopyalandı','Скопировано','Copied'],
+doneBtn:['Berildi / sotildi','Verildi / satıldı','Verildi / satıldı','Отдано / продано','Given away / sold'],
+reopen:['Yana faol qilish','Yenidən aktiv et','Yeniden aktif yap','Снова активировать','Make active again'],
+doneBadge:['Berildi','Verildi','Verildi','Отдано','Given'],
+doneNote:['Bu e’lon yopilgan: material yangi egasini topdi.','Bu elan bağlanıb: material yeni sahibini tapıb.','Bu ilan kapandı: malzeme yeni sahibini buldu.','Объявление закрыто: материал нашёл нового владельца.','This listing is closed: the material found a new owner.'],
+impact:['ta material yangi egasini topdi','material yeni sahibini tapdı','malzeme yeni sahibini buldu','материалов нашли новых владельцев','materials found a new owner'],
+share:['Ulashish','Paylaş','Paylaş','Поделиться','Share'],
+linkCopied:['Havola nusxalandi','Link kopyalandı','Bağlantı kopyalandı','Ссылка скопирована','Link copied'],
+tgShare:['Telegramda ulashish','Telegram-da paylaş','Telegram’da paylaş','Поделиться в Telegram','Share on Telegram'],
 back:['Orqaga','Geri','Geri','Назад','Back'],
 del:['O‘chirish','Sil','Sil','Удалить','Delete'],
 sure:['Rostdan o‘chirilsinmi? Yana bosing','Silinsin? Bir də basın','Silinsin mi? Tekrar basın','Удалить? Нажмите ещё раз','Delete? Tap again'],
@@ -153,17 +161,19 @@ const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key):null
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
 let lastErr='';const errTxt=e=>{lastErr=String((e&&(e.message||e.code))||e).slice(0,160)};
-let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
+let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),stats={done:0,active:0},hashDone=false,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
 const t=k=>T[k][L];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tick=id=>vset.has(id)?'<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Mavi tik"><title>Mavi tik</title><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
 const money=i=>i.price>0?`${Number(i.price).toLocaleString('ru-RU')} ${t('sum')}`:t('free');
 const pic=i=>i.img_url?`<img class="pic" src="${esc(i.img_url)}" alt="" loading="lazy">`:svg(i.cat,'pic');
-const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}</span></div></button>`;
+const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}${i.done?` <span class="badge">${t('doneBadge')}</span>`:''}</span></div></button>`;
 const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}<br><small>${esc(lastErr)}</small></p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
 const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
-const results=()=>{const r=rows.filter(i=>(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||i.price<=+f.max)&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||i.price<=+f.max)&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const shareUrl=i=>location.origin+location.pathname+'#e-'+i.id;
+const tgLink=i=>`<a class="btn ghost" href="https://t.me/share/url?url=${encodeURIComponent(shareUrl(i))}&text=${encodeURIComponent(i.name+' — Qurilish Qayta')}" target="_blank" rel="noopener">${t('tgShare')}</a>`;
 const authView=()=>{const reg=authMode==='reg';return `<form id="auth" class="stack" novalidate><h2>${t(reg?'reg':'login')}</h2>
 ${reg?`<label>${t('you')}<input id="aname" maxlength="60" autocomplete="name"></label><label>${t('phone')}<input id="aphone" type="tel" maxlength="25" placeholder="+998 __ ___ __ __"></label><label>${t('tg')}<input id="atg" maxlength="40" placeholder="@username"></label>`:''}
 <label>${t('email')}<input id="aemail" type="email" autocomplete="email" inputmode="email"></label>
@@ -172,9 +182,9 @@ ${reg?`<label>${t('you')}<input id="aname" maxlength="60" autocomplete="name"></
 <button type="button" class="btn ghost" data-act="mode">${t(reg?'toLogin':'toReg')}</button></form>`};
 const V={
 admin:()=>isAdmin?admView():V.home(),
-home:()=>`<section class="hero"><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>
+home:()=>`<section class="hero"><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>${stats.done>0?`<p class="impact"><b>${stats.done}</b> ${t('impact')}</p>`:''}
 <h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
-<h3>${t('newest')}</h3>${listHtml(rows.slice(0,6),'empty')}`,
+<h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done).slice(0,6),'empty')}`,
 search:()=>`<div class="stack"><input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
 <div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${opts(CITIES,f.city)}</select></label></div>
 <label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div></div>`,
@@ -186,14 +196,17 @@ add:()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView
 <label>${t('cond')}<select id="pcond">${opts(['new','left','used'],'left',true)}</select></label>
 <label>${t('city')}<select id="pcity">${opts(CITIES)}</select></label>
 <label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label>
+${isAdmin?`<div class="adminbox"><b>Admin: başqası üçün elan</b><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label>Satıcının Telegram-ı<input id="ptg"></label></div>`:''}
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
 me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p><button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
 detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
 return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${pic(i)}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
 <dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}${tick(i.owner)}</dd></dl>
-<div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
+${i.done?`<p class="note">${t('doneNote')}</p>`:''}${i.done&&!own?'':`<div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
 ${/^\w{4,32}$/.test(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
-<button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>
+<button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>`}
+<button class="btn ghost" id="share" data-id="${esc(i.id)}">${t('share')}</button>${tgLink(i)}
+${own?`<button class="btn alt" data-act="done">${t(i.done?'reopen':'doneBtn')}</button>`:''}
 <button class="btn ghost" id="${own?'del':'report'}">${t(own?'del':'report')}</button></div>`}};
 async function refreshAdmin(){
  if(!sb||!user){isAdmin=false;return}
@@ -229,9 +242,17 @@ function render(){
 const go=p=>{page=p;render();scrollTo(0,0);if(p==='admin')loadAdmin()};
 async function fetchRows(){
  state='load';
- try{const [r,v]=await Promise.all([sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300),sb.from('verified_users').select('user_id')]);if(r.error)throw r.error;rows=r.data;if(!v.error)vset=new Set(v.data.map(x=>x.user_id));state='ok'}catch(e){errTxt(e);state='err'}
+ try{const [r,v,st]=await Promise.all([sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300),sb.from('verified_users').select('user_id'),sb.rpc('public_stats')]);if(r.error)throw r.error;rows=r.data;if(!v.error)vset=new Set(v.data.map(x=>x.user_id));if(!st.error&&st.data)stats=st.data;state='ok'}catch(e){errTxt(e);state='err'}
  if(['home','search','me'].includes(page))render();
+ if(state==='ok'&&!hashDone){hashDone=true;openHash()}
 }
+async function openHash(){
+ const m=location.hash.match(/^#e-([\w-]{8,64})$/);if(!m||!sb)return;
+ let i=rows.find(x=>x.id===m[1]);
+ if(!i){try{const r=await sb.from('listings').select('*').eq('id',m[1]).limit(1);if(r.data&&r.data[0]){i=r.data[0];rows=[...rows,i]}}catch{}}
+ if(i){cur=i.id;prev='home';page='detail';render();scrollTo(0,0)}
+}
+addEventListener('hashchange',openHash);
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){if(b.dataset.go==='add'){draftBlob=null;draftUrl=''}go(b.dataset.go)}
@@ -261,6 +282,15 @@ document.addEventListener('click',async e=>{
  }
  else if(b.id==='copy'){const n=b.dataset.num;getSelection().selectAllChildren(document.querySelector('.phone'));let ok=false;try{ok=document.execCommand('copy')}catch{}
   if(ok)b.textContent=t('copied');else if(navigator.clipboard)navigator.clipboard.writeText(n).then(()=>b.textContent=t('copied'),()=>{})}
+ else if(b.id==='share'){const i=rows.find(x=>x.id===b.dataset.id);if(!i)return;const u=shareUrl(i);
+  if(navigator.share){try{await navigator.share({title:i.name,text:i.name+' — Qurilish Qayta',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+  let ok=false;try{const ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch{}
+  if(!ok&&navigator.clipboard){try{await navigator.clipboard.writeText(u);ok=true}catch{}}
+  b.textContent=ok?t('linkCopied'):u}
+ else if(b.dataset.act==='done'){
+  const i=rows.find(x=>x.id===cur);if(!i)return;b.disabled=true;const val=!i.done;
+  try{const r=await sb.from('listings').update({done:val,done_at:val?new Date().toISOString():null}).eq('id',cur).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw {message:'permission'};i.done=val;i.done_at=val?new Date().toISOString():null;try{const st=await sb.rpc('public_stats');if(!st.error&&st.data)stats=st.data}catch{}render()}catch(e){errTxt(e);b.disabled=false;b.textContent=t('netErr')}
+ }
  else if(b.id==='report'){b.disabled=true;try{const r=await sb.from('reports').insert({listing_id:cur});b.textContent=t(r.error?'netErr':'reported')}catch{b.textContent=t('netErr')}}
  else if(b.id==='del'){
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}
@@ -303,8 +333,10 @@ document.addEventListener('submit',async e=>{
  }else if(e.target.id==='post'){
   if(posting)return;
   if(!v('pname')||!(+v('pqty')>0)||!draftBlob){show('req');return}
+  const behalf=isAdmin&&$('pperson')&&v('pperson');
+  if(behalf&&v('pphone').replace(/\D/g,'').length<7){show('regErr');return}
   posting=true;const btn=e.target.querySelector('.btn');btn.disabled=true;
-  const meta=user.user_metadata||{},path=`${user.id}/${Date.now()}.jpg`;
+  const meta=behalf?{name:v('pperson'),phone:v('pphone'),tg:v('ptg')}:(user.user_metadata||{}),path=`${user.id}/${Date.now()}.jpg`;
   try{
    const up=await sb.storage.from('photos').upload(path,draftBlob,{contentType:'image/jpeg'});if(up.error)throw up.error;
    const url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
