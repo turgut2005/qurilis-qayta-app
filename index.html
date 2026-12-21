@@ -156,6 +156,17 @@ videoDup:['Sizda ko‘rib chiqilayotgan yoki ma’qullangan video bor.','Baxıla
 rev_pending:['ko‘rib chiqilmoqda','baxılır','inceleniyor','на проверке','under review'],
 rev_approved:['ma’qullandi','təsdiqləndi','onaylandı','одобрено','approved'],
 rev_rejected:['rad etildi','rədd edildi','reddedildi','отклонено','rejected'],
+buyBtn:['Ko‘k belgi sotib olish','Mavi tik al','Mavi tik satın al','Купить синюю галочку','Buy a blue tick'],
+buyIntro:['Ko‘k belgi oylik e’lon limitini oshiradi: 15 kun — 20 ta, 1 oy — 30 ta e’lon.','Mavi tik aylıq elan limitini artırır: 15 gün — 20, 1 ay — 30 elan.','Mavi tik aylık ilan limitini artırır: 15 gün — 20, 1 ay — 30 ilan.','Синяя галочка увеличивает месячный лимит: 15 дней — 20, 1 месяц — 30 объявлений.','A blue tick raises the monthly listing limit: 15 days — 20, 1 month — 30 listings.'],
+plan15:['15 kun','15 gün','15 gün','15 дней','15 days'],
+plan30:['1 oy','1 ay','1 ay','1 месяц','1 month'],
+payHow:['To‘lov usuli','Ödəniş üsulu','Ödeme yöntemi','Способ оплаты','Payment method'],
+payStep:['1) Pulni o‘tkazing. 2) Pastda to‘lovni kim qilganini yozing va tugmani bosing. Administrator tekshirib, ko‘k belgini yoqadi.','1) Ödənişi göndərin. 2) Aşağıda ödənişi kimin etdiyini yazın və düyməyə basın. Admin yoxlayıb mavi tiki aktiv edəcək.','1) Ödemeyi yapın. 2) Aşağıda ödemeyi kimin yaptığını yazıp düğmeye basın. Yönetici kontrol edip mavi tiki etkinleştirecek.','1) Переведите оплату. 2) Ниже укажите, кто платил, и нажмите кнопку. Администратор проверит и включит галочку.','1) Make the payment. 2) Below, write who paid and tap the button. The admin will check it and activate the tick.'],
+payNoteL:['To‘lovchi ismi yoki karta oxirgi 4 raqami','Ödəniş edənin adı və ya kartın son 4 rəqəmi','Ödemeyi yapanın adı veya kartın son 4 hanesi','Имя плательщика или последние 4 цифры карты','Payer name or last 4 card digits'],
+payDone:['To‘lov qildim','Ödəniş etdim','Ödeme yaptım','Я оплатил(а)','I have paid'],
+paySoon:['To‘lov ma’lumotlari tez orada qo‘shiladi.','Ödəniş məlumatları tezliklə əlavə olunacaq.','Ödeme bilgileri yakında eklenecek.','Данные для оплаты скоро появятся.','Payment details will be added soon.'],
+payDup:['Sizda tekshirilayotgan to‘lov bor.','Yoxlanılan ödənişiniz artıq var.','İncelenen bir ödemeniz zaten var.','У вас уже есть платёж на проверке.','You already have a payment under review.'],
+payBad:['Ismni yoki karta raqamining oxirgi 4 ta raqamini yozing.','Adı və ya kartın son 4 rəqəmini yazın.','Adı veya kartın son 4 hanesini yazın.','Укажите имя или последние 4 цифры карты.','Enter a name or the last 4 card digits.'],
 back:['Orqaga','Geri','Geri','Назад','Back'],
 del:['O‘chirish','Sil','Sil','Удалить','Delete'],
 sure:['Rostdan o‘chirilsinmi? Yana bosing','Silinsin? Bir də basın','Silinsin mi? Tekrar basın','Удалить? Нажмите ещё раз','Delete? Tap again'],
@@ -176,7 +187,7 @@ pipe:'<path fill="none" stroke="#3f8f9b" stroke-width="12" d="M4 16h26q10 0 10 1
 door:'<path fill="#b98648" d="M15 3h30v50H15z"/><path fill="none" stroke="#7a5326" stroke-width="2" d="M20 9h20v16H20zM20 31h20v16H20z"/><circle fill="#f5b50a" cx="39" cy="29" r="3"/>',
 other:'<path fill="#8b979a" d="M8 20l22-12 22 12v24L30 54 8 44z"/><path fill="none" stroke="#fff" stroke-width="2" d="M8 20l22 11 22-11M30 31v23"/>'};
 const svg=(c,cls)=>`<svg ${cls?`class="${cls}"`:''} viewBox="0 0 60 56" aria-hidden="true">${ART[c]}</svg>`;
-const CITIES=['Farg‘ona','Marg‘ilon','Qo‘qon','Quvasoy','Rishton','Namangan','Andijon'];
+const CITIES=['Andijon', 'Angren', 'Asaka', 'Baxt', 'Bekobod', 'Beruniy', 'Beshariq', 'Beshkent', 'Boʻka', 'Boʻston', 'Boysun', 'Bulungʻur', 'Buxoro', 'Chelak', 'Chimboy', 'Chinoz', 'Chirchiq', 'Chiroqchi', 'Chortoq', 'Chust', 'Dashtobod', 'Denov', 'Doʻstlik', 'Doʻstobod', 'Fargʻona', 'Gʻallaorol', 'Gʻazalkent', 'Gʻijduvon', 'Gʻozgʻon', 'Gʻuzor', 'Gagarin', 'Galaosiyo', 'Gazli', 'Guliston', 'Hamza (Tinchlik)', 'Haqqulobod', 'Ishtixon', 'Jarqoʻrgʻon', 'Jizzax', 'Jomboy', 'Juma', 'Karmana', 'Kattaqoʻrgʻon', 'Keles', 'Kitob', 'Kogon', 'Konimex', 'Koson', 'Kosonsoy', 'Mangʻit', 'Margʻilon', 'Marhamat', 'Moʻynoq', 'Muborak', 'Namangan', 'Navoiy', 'Nukus', 'Nurafshon', 'Nurobod', 'Nurota', 'Ohangaron', 'Olmaliq', 'Olot', 'Oqqoʻrgʻon', 'Oqtosh', 'Oxunboboyev', 'Parkent', 'Paxtaobod', 'Paxtakor', 'Payariq', 'Piskent', 'Pitnak', 'Pop', 'Poytugʻ', 'Qamashi', 'Qarshi', 'Qiziltepa', 'Qoʻngʻirot', 'Qoʻqon', 'Qoʻrgʻontepa', 'Qonlikoʻl', 'Qorakoʻl', 'Qorasuv', 'Qorovulbozor', 'Qumqoʻrgʻon', 'Quva', 'Quvasoy', 'Rishton', 'Romitan', 'Samarqand', 'Shahrisabz', 'Shahrixon', 'Shargʻun', 'Sherobod', 'Shirin', 'Shoʻrchi', 'Shofirkon', 'Shumanay', 'Sirdaryo', 'Talimarjon', 'Taxiatosh', 'Termiz', 'Toʻraqoʻrgʻon', 'Toʻrtkoʻl', 'Toshkent', 'Uchqoʻrgʻon', 'Uchquduq', 'Urganch', 'Urgut', 'Vobkent', 'Xalqobod', 'Xiva', 'Xoʻjaobod', 'Xoʻjayli', 'Xonobod', 'Yakkabogʻ', 'Yangi-Nishon', 'Yangiobod', 'Yangirobot', 'Yangiyer', 'Yangiyoʻl', 'Yaypan', 'Zarafshon'];
 Object.assign(T,{
 email:['E-pochta','E-poçt','E-posta','Эл. почта','Email'],
 pass:['Parol (kamida 6 belgi)','Parol (ən azı 6 simvol)','Parola (en az 6 karakter)','Пароль (минимум 6 символов)','Password (min. 6 characters)'],
@@ -197,7 +208,7 @@ const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key):null
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
 let lastErr='';const errTxt=e=>{lastErr=String((e&&(e.message||e.code))||e).slice(0,160)};
-let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),stats={done:0,active:0},hashDone=false,wants=[],smode='l',wcur=null,quota=null,myRev=[],rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',cur:'',free:false};
+let L=load('lang',0),user=null,isAdmin=false,adm={stats:null,reports:[],users:[],err:''},vset=new Set(),stats={done:0,active:0},hashDone=false,wants=[],smode='l',wcur=null,quota=null,myRev=[],myPay=[],rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',cur:'',free:false};
 const t=k=>T[k][L];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -216,7 +227,7 @@ const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
 const contactFields=(p,m)=>`<label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 __ ___ __ __"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='2.6';
+const APPV='2.8';
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -228,7 +239,9 @@ async function loadQuota(){if(!sb||!user){quota=null;return}try{const r=await sb
 async function loadMyRev(force){if(!sb||!user){myRev=[];return}try{const r=await sb.from('reviews').select('id,url,status,created_at').eq('owner',user.id).order('created_at',{ascending:false}).limit(5);if(!r.error){myRev=r.data||[];const el=$('revcard');if(el&&(force||!el.contains(document.activeElement)))el.outerHTML=revCard()}}catch{}}
 const tickInfo=()=>{if(!quota||!quota.tick)return '';if(!quota.until)return t('tickPerm');const d=Math.max(1,Math.ceil((new Date(quota.until)-Date.now())/864e5));return t('tickLeft').replace('{d}',d)};
 const qLine=()=>`<div id="qline">${quota?`<p class="impact"><b>${quota.used}</b> / <b>${quota.quota>=100000?'∞':quota.quota}</b> ${t('quotaUsed')}${quota.tick?'<br><span class="small">'+tickInfo()+'</span>':''}</p>`:''}</div>`;
-const limitView=()=>`<div class="stack"><h2>${t('addBig')}</h2>${qLine()}<p class="note">${t('limitFull')}</p>${window.QQ&&QQ.contact?`<div class="phone">${esc(QQ.contact)}</div>`:''}<button class="btn alt" data-go="me">${t('videoGo')}</button></div>`;
+const hasPay=()=>!!(window.QQ&&QQ.pay&&(QQ.pay.plans||[]).length&&(QQ.pay.methods||[]).length);
+async function loadMyPay(force){if(!sb||!user){myPay=[];return}try{const r=await sb.from('payments').select('id,days,status,created_at').eq('owner',user.id).order('created_at',{ascending:false}).limit(5);if(!r.error){const b=JSON.stringify(myPay);myPay=r.data||[];if(page==='buy'&&(force||JSON.stringify(myPay)!==b))render()}}catch{}}
+const limitView=()=>`<div class="stack"><h2>${t('addBig')}</h2>${qLine()}<p class="note">${t('limitFull')}</p>${hasPay()?`<button class="btn" data-go="buy">${t('buyBtn')}</button>`:(window.QQ&&QQ.contact?`<div class="phone">${esc(QQ.contact)}</div>`:'')}<button class="btn alt" data-go="me">${t('videoGo')}</button></div>`;
 const revCard=()=>{const act=myRev.some(r=>r.status==='pending'||r.status==='approved');return `<div id="revcard"><h3>${t('videoTitle')}</h3><p class="small">${t('videoText')}</p>${myRev.map(r=>`<p class="note">${esc(r.url)}<br><b>${t('rev_'+r.status)}</b></p>`).join('')}${act?'':`<form id="rev" class="stack" novalidate><label>${t('videoUrl')}<input id="revurl" type="url" inputmode="url" placeholder="https://"></label><p class="err" id="err2" role="alert"></p><button class="btn alt">${t('videoSend')}</button></form>`}</div>`};
 const shareUrl=i=>location.origin+location.pathname+'#e-'+i.id;
 const tgLink=i=>`<a class="btn ghost" href="https://t.me/share/url?url=${encodeURIComponent(shareUrl(i))}&text=${encodeURIComponent(i.name+' — Qurilish Qayta')}" target="_blank" rel="noopener">${t('tgShare')}</a>`;
@@ -256,7 +269,7 @@ add:()=>user&&quota&&quota.quota<100000&&quota.used>=quota.quota?limitView():!us
 <div class="row"><label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="pcurrency">${curOpts(defCur())}</select></label></div>
 ${isAdmin?`<div class="adminbox"><b>Admin: başqası üçün elan</b><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label class="check"><input id="pwa" type="checkbox">Bu nömrədə WhatsApp var</label><label>Satıcının Telegram-ı (boş ola bilər)<input id="ptg"></label></div>`:''}
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
-me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p>${myStat()}${qLine()}<button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('editProf')}</h3><form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form>${revCard()}<h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
+me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p>${myStat()}${qLine()}${hasPay()?`<button class="btn" data-go="buy">${t('buyBtn')}</button>`:''}<button class="btn ghost" data-act="logout">${t('logout')}</button><h3>${t('editProf')}</h3><form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form>${revCard()}<h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}</div>`,
 detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
 return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${pic(i)}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
 <dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}${tick(i.owner)}</dd></dl>
@@ -274,9 +287,9 @@ async function loadAdmin(){
  if(!sb||!isAdmin)return;
  adm.err='';
  try{
-  const [s,r,u,rv]=await Promise.all([sb.rpc('admin_stats'),sb.from('reports').select('id,created_at,listing_id,listings(id,name,city,phone,person)').order('created_at',{ascending:false}).limit(300),sb.rpc('admin_users'),sb.rpc('admin_reviews')]);
+  const [s,r,u,rv,pv]=await Promise.all([sb.rpc('admin_stats'),sb.from('reports').select('id,created_at,listing_id,listings(id,name,city,phone,person)').order('created_at',{ascending:false}).limit(300),sb.rpc('admin_users'),sb.rpc('admin_reviews'),sb.rpc('admin_payments')]);
   if(s.error)throw s.error;if(r.error)throw r.error;if(u.error)throw u.error;
-  adm.stats=s.data;adm.reports=r.data;adm.users=u.data||[];adm.revs=rv.error?[]:(rv.data||[]);
+  adm.stats=s.data;adm.reports=r.data;adm.users=u.data||[];adm.revs=rv.error?[]:(rv.data||[]);adm.pays=pv.error?[]:(pv.data||[]);
   await fetchRows();
  }catch(e){errTxt(e);adm.err=lastErr}
  if(page==='admin')render();
@@ -289,8 +302,18 @@ function admView(){
  const usr=(adm.users||[]).map(u=>`<div class="urow"><b>${esc(u.name||'(adsız)')}${u.verified?TICK:''}</b><span class="small">${esc(u.email)} · ${esc(u.phone)} · ${fmt(u.created_at)} · ${u.listings} elan · bu ay ${u.used}/${u.quota>=100000?'∞':u.quota}${u.verified?' · tik: '+(u.until?fmt(u.until)+'-dək':'daimi'):''}</span><div class="row"><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="15" data-q="20">+15 gün</button><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="30" data-q="30">+1 ay</button></div><div class="row"><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="36500" data-q="1000">Daimi</button><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="0" data-q="0" style="color:var(--bad)">Tiki al</button></div></div>`).join('')||'<p class="note">İstifadəçi yoxdur.</p>';
  const revs=(adm.revs||[]).map(r=>`<div class="urow"><b>${esc(r.name||'(adsız)')}</b><span class="small">${esc(r.email)} · ${fmt(r.created_at)} · ${esc(r.status)}</span><a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.slice(0,60))}</a>${r.status==='pending'?`<div class="row"><button class="btn" data-act="adm-rev" data-id="${esc(r.id)}" data-ok="1">Təsdiqlə +15 gün</button><button class="btn ghost" data-act="adm-rev" data-id="${esc(r.id)}" data-ok="0" style="color:var(--bad)">Rədd et</button></div>`:''}</div>`).join('')||'<p class="note">Video rəy yoxdur.</p>';
  const all=rows.map(i=>`<div class="arow"><b>${esc(i.name)}</b><span class="small">${esc(i.city)} · ${esc(i.person)} · ${esc(i.phone)} · ${new Date(i.created_at).toLocaleDateString()}</span><div class="row"><button class="btn ghost" data-open="${esc(i.id)}">Bax</button><button class="btn ghost" data-act="adm-del" data-id="${esc(i.id)}" style="color:var(--bad)">Sil</button></div></div>`).join('')||'<p class="note">Elan yoxdur.</p>';
- return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}<h3>Video rəylər (${(adm.revs||[]).filter(r=>r.status==='pending').length} gözləyir)</h3>${revs}<h3>İstifadəçilər (${(adm.users||[]).length})</h3>${usr}<h3>Şikayətlər</h3>${rep}<h3>Bütün elanlar (${rows.length})</h3>${all}</div>`
+ const pays=(adm.pays||[]).map(r=>`<div class="urow"><b>${esc(r.name||'(adsız)')} · ${r.days===30?'1 ay':'15 gün'}</b><span class="small">${esc(r.email)} · ${esc(r.phone)} · ${fmt(r.created_at)} · ${esc(r.status)}</span><span class="small">Qeyd: ${esc(r.note)}</span>${r.status==='pending'?`<div class="row"><button class="btn" data-act="adm-pay" data-id="${esc(r.id)}" data-ok="1">Təsdiqlə</button><button class="btn ghost" data-act="adm-pay" data-id="${esc(r.id)}" data-ok="0" style="color:var(--bad)">Rədd et</button></div>`:''}</div>`).join('')||'<p class="note">Ödəniş sorğusu yoxdur.</p>';
+ return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}<h3>Ödəniş sorğuları (${(adm.pays||[]).filter(r=>r.status==='pending').length} gözləyir)</h3>${pays}<h3>Video rəylər (${(adm.revs||[]).filter(r=>r.status==='pending').length} gözləyir)</h3>${revs}<h3>İstifadəçilər (${(adm.users||[]).length})</h3>${usr}<h3>Şikayətlər</h3>${rep}<h3>Bütün elanlar (${rows.length})</h3>${all}</div>`
 }
+V.buy=()=>{
+ if(!user)return `<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`;
+ const P=(window.QQ&&QQ.pay)||{},plans=(P.plans||[]).filter(x=>x.days===15||x.days===30),ms=P.methods||[];
+ const back=`<button class="btn ghost" data-go="me">← ${t('back')}</button>`;
+ if(!plans.length||!ms.length)return `<div class="stack">${back}<h2>${t('buyBtn')}</h2><p class="note">${t('paySoon')}</p></div>`;
+ const pend=myPay.some(r=>r.status==='pending'),hist=myPay.map(r=>`<p class="note">${t('plan'+r.days)} · <b>${t('rev_'+r.status)}</b></p>`).join('');
+ return `<div class="stack">${back}<h2>${t('buyBtn')}</h2><p class="small">${t('buyIntro')}</p><h3>${t('payHow')}</h3>
+${ms.map(m=>`<div class="arow"><b>${esc(m.name)}</b><span class="phone" style="font-size:16px">${esc(m.number)}</span><span class="small">${esc(m.holder||'')}</span><button class="btn ghost" data-copy="${esc(m.number)}">${t('copy')}</button></div>`).join('')}${hist}
+${pend?'':`<form id="pay" class="stack" novalidate><p class="small">${t('payStep')}</p><label>${t('buyBtn')}<select id="payplan">${plans.map(x=>`<option value="${x.days}">${t('plan'+x.days)} — ${esc(x.price)}</option>`).join('')}</select></label><label>${t('payNoteL')}<input id="paynote" maxlength="100"></label><p class="err" id="err3" role="alert"></p><button class="btn">${t('payDone')}</button></form>`}</div>`};
 V.wadd=()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`:`<form id="want" class="stack" novalidate><h2>${t('wantTitle')}</h2>
 <label>${t('q')}<input id="wname" maxlength="100"></label>
 <label>${t('cat')}<select id="wcat">${opts(CATS,'tile',true)}</select></label>
@@ -312,7 +335,7 @@ function render(){
  $('view').innerHTML=sb?V[page]():'<p class="note">Sayt hələ Supabase-ə qoşulmayıb: config.js faylında url və key boşdur.</p>';
  $('tabs').innerHTML=Object.keys(ICON).filter(k=>k!=='admin'||isAdmin).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}</button>`).join('');
 }
-const go=p=>{page=p;render();scrollTo(0,0);if(p==='admin')loadAdmin();if(p==='add'||p==='me'){loadQuota();if(p==='me')loadMyRev()}};
+const go=p=>{page=p;render();scrollTo(0,0);if(p==='admin')loadAdmin();if(p==='add'||p==='me'){loadQuota();if(p==='me')loadMyRev()}if(p==='buy')loadMyPay()};
 async function fetchRows(){
  state='load';
  try{const [r,v,st,wq]=await Promise.all([sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300),sb.from('verified_users').select('user_id'),sb.rpc('public_stats'),sb.from('wants').select('*').order('created_at',{ascending:false}).limit(300)]);if(r.error)throw r.error;if(!wq.error&&wq.data)wants=wq.data;rows=r.data;if(!v.error)vset=new Set(v.data.map(x=>x.user_id));if(!st.error&&st.data)stats=st.data;state='ok'}catch(e){errTxt(e);state='err'}
@@ -331,15 +354,20 @@ document.addEventListener('click',async e=>{
  if(b.dataset.go){if(b.dataset.go==='add'){draftBlob=null;draftUrl=''}go(b.dataset.go)}
  else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:'',max:'',cur:'',free:false};go('search')}
  else if(b.dataset.open){prev=page;cur=b.dataset.open;go('detail')}
+ else if(b.dataset.copy){const n=b.dataset.copy;let ok=false;try{const ta=document.createElement('textarea');ta.value=n;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch{}if(!ok&&navigator.clipboard){try{await navigator.clipboard.writeText(n);ok=true}catch{}}b.textContent=ok?t('copied'):n}
  else if(b.dataset.smode){smode=b.dataset.smode;render()}
  else if(b.dataset.wopen){prev=page==='wdetail'?prev:page;wcur=b.dataset.wopen;go('wdetail')}
  else if(b.dataset.act==='retry'){state='load';render();fetchRows()}
  else if(b.dataset.act==='mode'){authMode=authMode==='reg'?'login':'reg';render()}
- else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;isAdmin=false;quota=null;myRev=[];if(page==='admin')page='home';render()}
+ else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;isAdmin=false;quota=null;myRev=[];myPay=[];if(page==='admin')page='home';render()}
  else if(b.dataset.act==='adm-refresh'){loadAdmin()}
  else if(b.dataset.act==='adm-grant'){
   b.disabled=true;
   try{const r=await sb.rpc('admin_grant_tick',{uid:b.dataset.id,days:+b.dataset.days,q:+b.dataset.q});if(r.error)throw r.error;await loadAdmin()}catch(e){errTxt(e);adm.err=lastErr;b.disabled=false;render()}
+ }
+ else if(b.dataset.act==='adm-pay'){
+  b.disabled=true;
+  try{const r=await sb.rpc('admin_payment',{pid:b.dataset.id,ok:b.dataset.ok==='1'});if(r.error)throw r.error;await loadAdmin()}catch(e){errTxt(e);adm.err=lastErr;b.disabled=false;render()}
  }
  else if(b.dataset.act==='adm-rev'){
   b.disabled=true;
@@ -419,6 +447,14 @@ document.addEventListener('submit',async e=>{
    if(!r.data.session){show('confirm');btn.disabled=false;return}
    user=r.data.session.user;await refreshAdmin();render();loadQuota();
   }catch(e){errTxt(e);show('netErr');btn.disabled=false}
+ }else if(e.target.id==='pay'){
+  const note=$('paynote').value.trim(),m=$('err3');
+  if(note.length<3){m.textContent=t('payBad');return}
+  const btn=e.target.querySelector('.btn');btn.disabled=true;
+  try{const r=await sb.from('payments').insert({days:+$('payplan').value,note});
+   if(r.error){if(r.error.code==='23505'||/duplicate/i.test(r.error.message||'')){m.textContent=t('payDup');loadMyPay(true)}else throw r.error;btn.disabled=false;return}
+   await loadMyPay(true);
+  }catch(er){errTxt(er);m.textContent=t('netErr');btn.disabled=false}
  }else if(e.target.id==='rev'){
   const u=$('revurl').value.trim(),m=$('err2');
   if(!/^https?:\/\/\S+$/i.test(u)||u.length>300){m.textContent=t('videoBad');return}
