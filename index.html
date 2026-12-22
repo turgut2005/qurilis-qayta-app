@@ -235,7 +235,7 @@ const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
 const contactFields=(p,m)=>`<label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 __ ___ __ __"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='3.0';
+const APPV='3.1';
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -332,7 +332,7 @@ ${w.note?`<p class="note">${esc(w.note)}</p>`:''}${w.done?`<p class="note">${t('
 ${own?`<button class="btn alt" data-act="wdone">${t(w.done?'reopen':'wantFound')}</button>`:''}${own||isAdmin?`<button class="btn ghost" id="wdel">${t('del')}</button>`:''}
 ${ms.length?`<h3>${t('wantMatch')}</h3><div class="grid">${ms.map(card).join('')}</div>`:''}</div>`};
 const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6',admin:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
-const PAY={wa:'998507836915',tg:'turguthaziyev',plans:[{k:'plan30',price:'$5'},{k:'plan365',price:'£50'}]};
+const PAY={wa:'998507836915',tg:'turguthaziyev',plans:[{k:'plan30',price:'$5'},{k:'plan365',price:'$50'}]};
 const fold={};const det=(k,title,body,def)=>`<details class="fold" data-fold="${k}" ${(k in fold?fold[k]:def)?'open':''}><summary>${title}</summary><div class="foldbody">${body}</div></details>`;
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold)fold[d.dataset.fold]=d.open},true);
 const APK='https://github.com/turgut2005/qurilis-qayta-app/releases/latest/download/Qurilish-Qayta.apk';
