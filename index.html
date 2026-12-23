@@ -79,6 +79,10 @@ blackLeft:['qora belgi: {d} kun qoldi','qara tik: {d} gün qalıb','siyah tik: {
 blackPerm:['qora belgi: doimiy','qara tik: daimi','siyah tik: süresiz','чёрная галочка: бессрочно','black tick: permanent'],
 plan1m:['1 oy — $10','1 ay — $10','1 ay — $10','1 месяц — $10','1 month — $10'],
 storyView:['Story','Story','Hikaye','Story','Story'],
+country:['Davlat','Ölkə','Ülke','Страна','Country'],
+cUZ:['Oʻzbekiston','Özbəkistan','Özbekistan','Узбекистан','Uzbekistan'],
+cAZ:['Ozarbayjon','Azərbaycan','Azerbaycan','Азербайджан','Azerbaijan'],
+countryHint:['E’lon berganda faqat shu davlat hududlari ko‘rinadi.','Elan verəndə yalnız bu ölkənin bölgələri görünür.','İlan verirken yalnızca bu ülkenin bölgeleri görünür.','При подаче объявления показываются только регионы этой страны.','When you post, only this country’s regions are shown.'],
 slogan:['Ortiqcha material — yangi imkon!','Artıq material deyil, yeni imkan!','Artan malzeme değil, yeni fırsat!','Не остатки, а новая возможность!','Not leftovers, a new opportunity!'],
 plan365:['1 yil','1 il','1 yıl','1 год','1 year'],
 buyWa:['WhatsApp orqali yozish','WhatsApp-la yaz','WhatsApp’tan yaz','Написать в WhatsApp','Message on WhatsApp'],
@@ -215,6 +219,12 @@ door:'<path fill="#b98648" d="M15 3h30v50H15z"/><path fill="none" stroke="#7a532
 other:'<path fill="#8b979a" d="M8 20l22-12 22 12v24L30 54 8 44z"/><path fill="none" stroke="#fff" stroke-width="2" d="M8 20l22 11 22-11M30 31v23"/>'};
 const svg=(c,cls)=>`<svg ${cls?`class="${cls}"`:''} viewBox="0 0 60 56" aria-hidden="true">${ART[c]}</svg>`;
 const CITIES=['Andijon', 'Angren', 'Asaka', 'Baxt', 'Bekobod', 'Beruniy', 'Beshariq', 'Beshkent', 'Boʻka', 'Boʻston', 'Boysun', 'Bulungʻur', 'Buxoro', 'Chelak', 'Chimboy', 'Chinoz', 'Chirchiq', 'Chiroqchi', 'Chortoq', 'Chust', 'Dashtobod', 'Denov', 'Doʻstlik', 'Doʻstobod', 'Fargʻona', 'Gʻallaorol', 'Gʻazalkent', 'Gʻijduvon', 'Gʻozgʻon', 'Gʻuzor', 'Gagarin', 'Galaosiyo', 'Gazli', 'Guliston', 'Hamza (Tinchlik)', 'Haqqulobod', 'Ishtixon', 'Jarqoʻrgʻon', 'Jizzax', 'Jomboy', 'Juma', 'Karmana', 'Kattaqoʻrgʻon', 'Keles', 'Kitob', 'Kogon', 'Konimex', 'Koson', 'Kosonsoy', 'Mangʻit', 'Margʻilon', 'Marhamat', 'Moʻynoq', 'Muborak', 'Namangan', 'Navoiy', 'Nukus', 'Nurafshon', 'Nurobod', 'Nurota', 'Ohangaron', 'Olmaliq', 'Olot', 'Oqqoʻrgʻon', 'Oqtosh', 'Oxunboboyev', 'Parkent', 'Paxtaobod', 'Paxtakor', 'Payariq', 'Piskent', 'Pitnak', 'Pop', 'Poytugʻ', 'Qamashi', 'Qarshi', 'Qiziltepa', 'Qoʻngʻirot', 'Qoʻqon', 'Qoʻrgʻontepa', 'Qonlikoʻl', 'Qorakoʻl', 'Qorasuv', 'Qorovulbozor', 'Qumqoʻrgʻon', 'Quva', 'Quvasoy', 'Rishton', 'Romitan', 'Samarqand', 'Shahrisabz', 'Shahrixon', 'Shargʻun', 'Sherobod', 'Shirin', 'Shoʻrchi', 'Shofirkon', 'Shumanay', 'Sirdaryo', 'Talimarjon', 'Taxiatosh', 'Termiz', 'Toʻraqoʻrgʻon', 'Toʻrtkoʻl', 'Toshkent', 'Uchqoʻrgʻon', 'Uchquduq', 'Urganch', 'Urgut', 'Vobkent', 'Xalqobod', 'Xiva', 'Xoʻjaobod', 'Xoʻjayli', 'Xonobod', 'Yakkabogʻ', 'Yangi-Nishon', 'Yangiobod', 'Yangirobot', 'Yangiyer', 'Yangiyoʻl', 'Yaypan', 'Zarafshon'];
+const CITIES_AZ=["Abşeron rayonu", "Ağcabədi rayonu", "Ağdam rayonu", "Ağdaş rayonu", "Ağdərə rayonu", "Ağstafa rayonu", "Ağsu rayonu", "Astara rayonu", "Balakən rayonu", "Bərdə rayonu", "Beyləqan rayonu", "Biləsuvar rayonu", "Cəbrayıl rayonu", "Cəlilabad rayonu", "Daşkəsən rayonu", "Füzuli rayonu", "Gəncə şəhəri", "Gədəbəy rayonu", "Goranboy rayonu", "Göyçay rayonu", "Göygöl rayonu", "Hacıqabul rayonu", "Xaçmaz rayonu", "Xankəndi şəhəri", "Xızı rayonu", "Xocalı rayonu", "Xocavənd rayonu", "İmişli rayonu", "İsmayıllı rayonu", "Kəlbəcər rayonu", "Kürdəmir rayonu", "Qax rayonu", "Qazax rayonu", "Qəbələ rayonu", "Qobustan rayonu", "Quba rayonu", "Qubadlı rayonu", "Qusar rayonu", "Laçın rayonu", "Lerik rayonu", "Lənkəran rayonu", "Masallı rayonu", "Mingəçevir şəhəri", "Naftalan şəhəri", "Neftçala rayonu", "Oğuz rayonu", "Saatlı rayonu", "Sabirabad rayonu", "Salyan rayonu", "Samux rayonu", "Siyəzən rayonu", "Sumqayıt şəhəri", "Şabran rayonu", "Şamaxı rayonu", "Şəki rayonu", "Şəmkir rayonu", "Şirvan şəhəri", "Şuşa rayonu", "Tərtər rayonu", "Tovuz rayonu", "Ucar rayonu", "Yardımlı rayonu", "Yevlax rayonu", "Zaqatala rayonu", "Zəngilan rayonu", "Zərdab rayonu", "Naxçıvan şəhəri", "Babək rayonu", "Culfa rayonu", "Kəngərli rayonu", "Ordubad rayonu", "Sədərək rayonu", "Şahbuz rayonu", "Şərur rayonu"];
+const CTRY=['UZ','AZ'];
+const myCountry=()=>{const c=user&&user.user_metadata&&user.user_metadata.country;return CTRY.includes(c)?c:'UZ'};
+const citiesFor=c=>c==='AZ'?CITIES_AZ:CITIES;
+const cityOpts=(c,sel)=>opts(citiesFor(c),sel);
+const cityOptsAll=sel=>`<optgroup label="${t('cUZ')}">${opts(CITIES,sel)}</optgroup><optgroup label="${t('cAZ')}">${opts(CITIES_AZ,sel)}</optgroup>`;
 Object.assign(T,{
 email:['E-pochta','E-poçt','E-posta','Эл. почта','Email'],
 pass:['Parol (kamida 6 belgi)','Parol (ən azı 6 simvol)','Parola (en az 6 karakter)','Пароль (минимум 6 символов)','Password (min. 6 characters)'],
@@ -256,8 +266,8 @@ const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'s
 const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||!(i.price>0)||((i.currency||'UZS')===(f.cur||defCur())&&i.price<=+f.max))&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
-const contactFields=(p,m)=>`<label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 __ ___ __ __"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='3.2';
+const contactFields=(p,m)=>`<label>${t('country')}<select id="${p}country">${CTRY.map(c=>`<option value="${c}" ${(m.country||(L===1?'AZ':'UZ'))===c?'selected':''}>${t('c'+c)}</option>`).join('')}</select></label><span class="small">${t('countryHint')}</span><label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 / +994"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
+const APPV='3.3';
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -288,7 +298,7 @@ home:()=>`<section class="hero"><h2>${t('slogan')}</h2><button class="btn" data-
 <h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
 <h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done).slice(0,6),'empty')}<p class="small" style="text-align:center;margin-top:16px">v${APPV}</p>`,
 search:()=>smode==='w'?wantsView():`<div class="stack">${segHtml()}<input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
-<div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${opts(CITIES,f.city)}</select></label></div>
+<div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${cityOptsAll(f.city)}</select></label></div>
 <div class="row"><label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label>${t('currency')}<select id="fcur">${curOpts(f.cur||defCur())}</select></label></div><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div><button class="btn ghost" data-go="wadd">${t('wantCta')}</button></div>`,
 add:()=>user&&quota&&quota.quota<100000&&quota.used>=quota.quota?limitView():!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`:`<form id="post" class="stack" novalidate><h2>${t('addBig')}</h2>${qLine()}
 <label>${t('photo')}<input id="pimg" type="file" accept="image/*"></label><img class="pic" id="prevImg" alt="" ${draftUrl?`src="${draftUrl}"`:'hidden'} style="border-radius:12px">
@@ -296,7 +306,7 @@ add:()=>user&&quota&&quota.quota<100000&&quota.used>=quota.quota?limitView():!us
 <label>${t('cat')}<select id="pcat">${opts(CATS,'tile',true)}</select></label>
 <div class="row"><label>${t('qty')}<input id="pqty" type="number" min="1" inputmode="numeric"></label><label>${t('unit')}<select id="punit">${opts(['pcs','kg','bag','m2','m'],'pcs',true)}</select></label></div>
 <label>${t('cond')}<select id="pcond">${opts(['new','left','used'],'left',true)}</select></label>
-<label>${t('city')}<select id="pcity">${opts(CITIES)}</select></label>
+<label>${t('city')}<select id="pcity">${isAdmin?cityOptsAll():cityOpts(myCountry())}</select></label>
 <div class="row"><label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="pcurrency">${curOpts(defCur())}</select></label></div>
 ${isAdmin?det('padm','Admin: başqası üçün elan',`<div class="adminbox"><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label class="check"><input id="pwa" type="checkbox">Bu nömrədə WhatsApp var</label><label>Satıcının Telegram-ı (boş ola bilər)<input id="ptg"></label></div>`):''}
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
@@ -344,7 +354,7 @@ ${PAY.plans.map(x=>{const p=t(x.k)+' ('+x.price+')',q=encodeURIComponent(msg(p))
 V.wadd=()=>!user?`<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`:`<form id="want" class="stack" novalidate><h2>${t('wantTitle')}</h2>
 <label>${t('q')}<input id="wname" maxlength="100"></label>
 <label>${t('cat')}<select id="wcat">${opts(CATS,'tile',true)}</select></label>
-<div class="row"><label>${t('qty')}<input id="wqty" type="number" min="1" inputmode="numeric"></label><label>${t('city')}<select id="wcity">${opts(CITIES)}</select></label></div>
+<div class="row"><label>${t('qty')}<input id="wqty" type="number" min="1" inputmode="numeric"></label><label>${t('city')}<select id="wcity">${isAdmin?cityOptsAll():cityOpts(myCountry())}</select></label></div>
 <div class="row"><label>${t('budget')}<input id="wbudget" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="wcurrency">${curOpts(defCur())}</select></label></div>
 <label>${t('noteL')}<textarea id="wnote" rows="3" maxlength="500"></textarea></label>
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`;
@@ -513,7 +523,7 @@ document.addEventListener('submit',async e=>{
   if(reg&&tgClean(v('atg'))&&!tgOk(tgClean(v('atg')))){show('tgBad');return}
   const btn=$('asubmit');btn.disabled=true;
   try{
-   const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{name:v('aname'),phone:v('aphone'),tg:tgClean(v('atg')),wa:$('awa').checked}}}):await sb.auth.signInWithPassword({email,password:pass});
+   const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{country:v('acountry'),name:v('aname'),phone:v('aphone'),tg:tgClean(v('atg')),wa:$('awa').checked}}}):await sb.auth.signInWithPassword({email,password:pass});
    if(r.error){show(reg?r.error.message:'authErr');btn.disabled=false;return}
    if(!r.data.session){show('confirm');btn.disabled=false;return}
    user=r.data.session.user;await refreshAdmin();render();loadQuota();
@@ -548,7 +558,7 @@ document.addEventListener('submit',async e=>{
   if(!v('uname')||v('uphone').replace(/\D/g,'').length<7){show('regErr');return}
   if(tgClean(v('utg'))&&!tgOk(tgClean(v('utg')))){show('tgBad');return}
   const btn=e.target.querySelector('.btn');btn.disabled=true;
-  try{const r=await sb.auth.updateUser({data:{name:v('uname'),phone:v('uphone'),tg:tgClean(v('utg')),wa:$('uwa').checked}});if(r.error)throw r.error;if(r.data&&r.data.user)user=r.data.user;render();$('err').textContent=t('saved2')}catch(er){errTxt(er);show('netErr');btn.disabled=false}
+  try{const r=await sb.auth.updateUser({data:{country:v('ucountry'),name:v('uname'),phone:v('uphone'),tg:tgClean(v('utg')),wa:$('uwa').checked}});if(r.error)throw r.error;if(r.data&&r.data.user)user=r.data.user;render();$('err').textContent=t('saved2')}catch(er){errTxt(er);show('netErr');btn.disabled=false}
  }else if(e.target.id==='sform'){
   if(posting)return;
   if(!draftBlob){show('storyNeedImg');return}
