@@ -76,6 +76,7 @@ nav button[aria-current="page"]{color:var(--brand);font-weight:600}
 .sv .vsheet .vr small{opacity:.6;white-space:nowrap}
 .sv .vsheet button.vc{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
 body{overflow-x:clip}
+.chn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.chn .btn{margin:0}
 .pkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pk{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:104px;padding:14px 10px;border-radius:18px;border:1.5px solid var(--line,#c5d0d8);background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(127,127,127,.06));text-align:center;cursor:pointer;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -10px rgba(0,0,0,.25);transition:transform .15s,box-shadow .2s,border-color .2s}
 .pk:active{transform:scale(.97)}
@@ -120,6 +121,7 @@ storyLimit:['Bepul story limiti tugadi. Oyiga 30 ta story uchun qora belgi oling
 storyOk:['Story joylandi.','Story paylaşıldı.','Hikaye paylaşıldı.','Story опубликована.','Story posted.'],
 storyDel:['O‘chirish','Sil','Sil','Удалить','Delete'],
 tapPick:['Tanlash uchun bosing','Seçmək üçün toxunun','Seçmek için dokunun','Нажмите, чтобы выбрать','Tap to choose'],
+chnTxt:['Kanallarimizga obuna bo‘ling — yangi e’lonlar va yangiliklar','Kanallarımıza abunə olun — yeni elanlar və yeniliklər','Kanallarımıza abone olun — yeni ilanlar ve haberler','Подписывайтесь на наши каналы — новые объявления и новости','Follow our channels for new listings and news'],
 sPick:['Foto yoki video tanlang','Şəkil və ya video seçin','Fotoğraf veya video seçin','Выберите фото или видео','Choose a photo or video'],
 sChange:['Almashtirish','Dəyiş','Değiştir','Заменить','Change'],
 sViews:['Ko‘rganlar','Baxanlar','Görenler','Просмотрели','Viewed by'],
@@ -431,7 +433,7 @@ const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
 const contactFields=(p,m)=>`<label>${t('country')}<select id="${p}country">${CTRY.map(c=>`<option value="${c}" ${(m.country||(L===1?'AZ':'UZ'))===c?'selected':''}>${t('c'+c)}</option>`).join('')}</select></label><span class="small">${t('countryHint')}</span><label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 / +994"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='4.1';
+const APPV='4.2';
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -458,7 +460,7 @@ ${reg?contactFields('a',{}):''}
 <button type="button" class="btn ghost" data-act="mode">${t(reg?'toLogin':'toReg')}</button></form>`};
 const V={
 admin:()=>isAdmin?admView():V.home(),
-home:()=>`<section class="hero"><span class="chip">${t('nyChip')}</span><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>${storyStrip()}${invPromo()}${gamePromo()}${stats.done>0?`<p class="impact"><b>${stats.done}</b> ${t('impact')}</p>`:''}<button class="btn ghost" data-go="impact">${t('impBtn')}</button>${calcPromo()}
+home:()=>`<section class="hero"><span class="chip">${t('nyChip')}</span><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>${storyStrip()}${invPromo()}${gamePromo()}${stats.done>0?`<p class="impact"><b>${stats.done}</b> ${t('impact')}</p>`:''}<button class="btn ghost" data-go="impact">${t('impBtn')}</button>${calcPromo()}<div class="chn"><a class="btn alt" href="https://t.me/qurilishqaytamobileapp" target="_blank" rel="noopener">Telegram</a><a class="btn alt" href="https://whatsapp.com/channel/0029VbEj7eZC1FuF3RRiTq1M" target="_blank" rel="noopener">WhatsApp</a></div><p class="small" style="text-align:center">${t('chnTxt')}</p>
 <h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
 <h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done).slice(0,6),'empty')}<p class="small" style="text-align:center;margin-top:16px">v${APPV}</p>`,
 search:()=>smode==='w'?wantsView():`<div class="stack">${segHtml()}<input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
