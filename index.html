@@ -442,7 +442,7 @@ const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
 const contactFields=(p,m)=>`<label>${t('country')}<select id="${p}country">${CTRY.map(c=>`<option value="${c}" ${(m.country||(L===1?'AZ':'UZ'))===c?'selected':''}>${t('c'+c)}</option>`).join('')}</select></label><span class="small">${t('countryHint')}</span><label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 / +994"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='4.3';
+const APPV='4.4';
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -580,18 +580,18 @@ function svShow(){clearTimeout(svT);cancelAnimationFrame(svRaf);const grp=svS.gr
  if(vv){vv.muted=svMuted;vv.play().catch(()=>{vv.muted=true;svMuted=true;const m=$('svm');if(m){m.innerHTML=SPKX;m.hidden=false};vv.play().catch(()=>{})});const tick2=()=>{if(!$('svv')||$('svv')!==vv)return;if(bar&&vv.duration)bar.style.width=Math.min(100,vv.currentTime/vv.duration*100).toFixed(2)+'%';svRaf=requestAnimationFrame(tick2)};cancelAnimationFrame(svRaf);svRaf=requestAnimationFrame(tick2);vv.addEventListener('ended',()=>svGo(1));svT=setTimeout(()=>svGo(1),90000)}
  else{requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bar){bar.style.transition='width 5s linear';bar.style.width='100%'}}));svT=setTimeout(()=>svGo(1),5000)}}
 
-const MAXV=50*1024*1024;let draftVid=null;
+const MAXV=50*1024*1024,MAXV_ADM=2*1024*1024*1024;const vidBucket=f=>(isAdmin&&f.size>MAXV)?'videos_big':'videos';let draftVid=null;
 const vidType=f=>{if(f.type&&f.type.startsWith('video/'))return f.type;const e=(f.name.split('.').pop()||'').toLowerCase();return ({mov:'video/quicktime',webm:'video/webm',mkv:'video/x-matroska','3gp':'video/3gpp',m4v:'video/x-m4v'})[e]||'video/mp4'};
 function uploadVideo(file,onp){return new Promise(async(res,rej)=>{try{
  const ext=((file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4').slice(0,5),path=`${user.id}/v-${Date.now()}.${ext}`;
  const ss=await sb.auth.getSession(),tok=ss.data&&ss.data.session&&ss.data.session.access_token;if(!tok)return rej({message:'auth'});
- const x=new XMLHttpRequest();x.open('POST',`${C.url}/storage/v1/object/videos/${path}`);
+ const x=new XMLHttpRequest();const bk=vidBucket(file);x.open('POST',`${C.url}/storage/v1/object/${bk}/${path}`);
  x.setRequestHeader('Authorization','Bearer '+tok);x.setRequestHeader('apikey',C.key);x.setRequestHeader('x-upsert','false');x.setRequestHeader('Content-Type',vidType(file));
  x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(Math.round(e.loaded/e.total*100))};
- x.onload=()=>(x.status>=200&&x.status<300)?res({url:`${C.url}/storage/v1/object/public/videos/${path}`,path}):rej({message:'video '+x.status+' '+String(x.responseText).slice(0,120)});
+ x.onload=()=>(x.status>=200&&x.status<300)?res({url:`${C.url}/storage/v1/object/public/${bk}/${path}`,path}):rej({message:'video '+x.status+' '+String(x.responseText).slice(0,120)});
  x.onerror=()=>rej({message:'network'});x.send(file)}catch(e){rej(e)}})}
-const rmVideo=async p=>{if(p)try{await sb.storage.from('videos').remove([p])}catch{}};
-const videoPick=(file,infoId)=>{const el=$(infoId);if(file.size>MAXV){if(el)el.textContent=t('videoBig');return false}if(el)el.textContent=t('videoReady').replace('{n}',file.name).replace('{m}',(file.size/1048576).toFixed(1));return true};
+const rmVideo=async p=>{if(p){try{await sb.storage.from('videos').remove([p])}catch{}if(isAdmin)try{await sb.storage.from('videos_big').remove([p])}catch{}}};
+const videoPick=(file,infoId)=>{const el=$(infoId);if(file.size>(isAdmin?MAXV_ADM:MAXV)){if(el)el.textContent=t('videoBig');return false}if(el)el.textContent=t('videoReady').replace('{n}',file.name).replace('{m}',(file.size/1048576).toFixed(1));return true};
 
 let calcMode='tile',calcRes='',calcCat='tile';
 const numv=id=>{const e=$(id);return e?Math.max(0,parseFloat(String(e.value).replace(',','.'))||0):0};
