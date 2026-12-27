@@ -48,6 +48,17 @@ nav div{max-width:480px;margin:0 auto;display:grid;grid-auto-flow:column;grid-au
 nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:var(--mute);cursor:pointer;display:grid;justify-items:center;gap:2px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--brand);font-weight:600}
+
+nav button{position:relative}.bdg{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#fff;font:700 10.5px/17px system-ui;font-style:normal;padding:0 4px;text-align:center}.bdg[hidden]{display:none}
+.chl{display:grid;gap:8px}.chi{display:grid;gap:2px;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:11px 13px;font:inherit;cursor:pointer;position:relative}
+.chi b{font-size:15px}.chi .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chi .un{position:absolute;right:11px;top:11px;background:var(--bad);color:#fff;border-radius:9px;font:700 11px/17px system-ui;min-width:18px;height:17px;text-align:center;padding:0 5px}
+.cmsgs{display:flex;flex-direction:column;gap:6px;min-height:40vh;max-height:56vh;overflow-y:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cm{max-width:82%;padding:8px 11px;border-radius:14px;background:#e9eff0;color:var(--fg);font-size:15px;line-height:1.35;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+.cm.me{align-self:flex-end;background:var(--brand);color:var(--on-brand)}.cm i{display:block;font-style:normal;font-size:10.5px;opacity:.65;margin-top:2px;text-align:right}
+.cform{display:grid;grid-template-columns:1fr auto;gap:8px}.cform input{margin:0}.cform .btn{width:auto;padding:0 18px}
+.still{border:1px solid var(--hi);background:#fff8e1;color:#1d1a0c;border-radius:12px;padding:12px;display:grid;gap:8px}.still .row .btn{margin:0}
+.imgov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;overflow:auto}.imgov .box{display:grid;gap:10px;max-width:380px;width:100%}.imgov img{width:auto;max-width:100%;max-height:58vh;justify-self:center;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
+.sbars{display:flex;align-items:flex-end;gap:3px;height:70px}.sbars span{flex:1;background:var(--brand);border-radius:3px 3px 0 0;min-height:2px}.hb{display:grid;grid-template-columns:110px 1fr 34px;gap:6px;align-items:center;font-size:12.5px}.hb div{height:10px;background:var(--brand);border-radius:5px}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.stat b{font-size:22px}.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.arow .small{overflow-wrap:anywhere}.danger{background:var(--bad);color:#fff}.tick{width:.82em;height:.82em;vertical-align:-.1em;margin-left:3px;flex:none}.urow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.urow .small{overflow-wrap:anywhere}.badge{display:inline-block;background:var(--free);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:600}.impact{margin:0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute)}.impact b{font-size:20px;color:var(--free)}.adminbox{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.getapp{display:flex;align-items:center;gap:10px;background:var(--brand);color:var(--on-brand);padding:8px 12px;font-size:13px}.getapp span{flex:1;min-width:0}.getapp a{background:var(--hi);color:var(--on-hi);border-radius:8px;padding:6px 12px;font-weight:600;text-decoration:none;white-space:nowrap}.getapp button{background:none;border:0;color:inherit;font-size:18px;padding:2px 6px;cursor:pointer}.fold{border:1px solid var(--line);border-radius:12px;background:var(--card)}.fold>summary{padding:12px;font-weight:600;cursor:pointer}.foldbody{padding:0 12px 12px;display:grid;gap:8px}.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}.plan .top{display:flex;justify-content:space-between;align-items:baseline}.plan .top b{font-size:16px}.plan .top span{font-size:22px;font-weight:700;color:var(--brand)}.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.sbtn{flex:none;width:68px;background:none;border:0;padding:0;color:var(--fg);font:inherit;display:grid;justify-items:center;gap:4px;cursor:pointer}.sbtn .ring{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(var(--hi),var(--brand),var(--hi));display:grid;place-items:center}.sbtn .ring img,.sbtn .ring span{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg);box-sizing:border-box;background:var(--card);display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--brand)}.sbtn.add .ring{background:var(--line)}.sbtn .nm{font-size:11px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;color:#fff}.sv .bars{display:flex;gap:4px;padding:10px 12px 6px;padding-top:max(10px,env(safe-area-inset-top,0px))}.sv .bar{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}.sv .bar i{display:block;height:100%;width:0;background:#fff}.sv .who{display:flex;align-items:center;gap:8px;padding:4px 12px;font-weight:600}.sv .who .x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;padding:0 6px;cursor:pointer}.sv .img{flex:1;min-height:0;display:grid;place-items:center;position:relative}.sv .img img{max-width:100%;max-height:100%;object-fit:contain}.sv .zl,.sv .zr{position:absolute;top:0;bottom:0;width:35%;background:none;border:0}.sv .zl{left:0}.sv .zr{right:0;width:65%}.sv .cap{padding:10px 16px;text-align:center;font-size:15px;overflow-wrap:anywhere}.sv .acts{display:flex;justify-content:center;padding:6px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}.sv .acts button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}.sprev{max-height:50vh;border-radius:12px;object-fit:contain}
 .chip{justify-self:start;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.02em}.hdr{display:flex;gap:8px;align-items:center}#snowbtn{background:var(--card);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;color:var(--brand);cursor:pointer;padding:0}#snowbtn[aria-pressed=false]{opacity:.5}#snowbtn svg{width:20px;height:20px}#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}.invcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px;color:#fff;background:linear-gradient(135deg,#15506b,#2a8fb8 60%,#6cc3dd);font:inherit;cursor:pointer}.invcard svg{width:40px;height:40px;flex:none}.invcard b{display:block;font-size:15px}.invcard span{font-size:13px;opacity:.92}.invhero{border-radius:18px;padding:20px 18px;color:#fff;background:linear-gradient(150deg,#12485f,#2a8fb8 65%,#8fd3e6);display:grid;gap:12px;position:relative;overflow:hidden}.invhero h2{margin:0;font-size:22px;line-height:1.2}.invhero p{margin:0;font-size:14px;opacity:.95}.invhero .gift{width:54px;height:54px}.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.dot{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center}.dot.on{background:var(--hi);border-color:var(--hi)}.dot svg{width:60%;height:60%}.invnum{font-size:30px;font-weight:800;line-height:1}.linkbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}.linkbox code{font-size:13px;overflow-wrap:anywhere;color:var(--brand)}.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:700;font-size:13px}.toprow{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.toprow b{color:var(--brand)}
@@ -130,6 +141,27 @@ storyLimit:['Bepul story limiti tugadi. Oyiga 30 ta story uchun qora belgi oling
 storyOk:['Story joylandi.','Story paylaşıldı.','Hikaye paylaşıldı.','Story опубликована.','Story posted.'],
 storyDel:['O‘chirish','Sil','Sil','Удалить','Delete'],
 tapPick:['Tanlash uchun bosing','Seçmək üçün toxunun','Seçmek için dokunun','Нажмите, чтобы выбрать','Tap to choose'],
+msg:['Xabarlar','Mesajlar','Mesajlar','Чаты','Chats'],
+chatWrite:['Sotuvchiga yozish','Satıcıya yaz','Satıcıya yaz','Написать продавцу','Message the seller'],
+chatTitle:['Xabarlar','Mesajlar','Mesajlar','Сообщения','Messages'],
+chatEmpty:['Hali xabarlar yo‘q. E’lon sahifasidagi «Sotuvchiga yozish» tugmasini bosing.','Hələ mesaj yoxdur. Elan səhifəsindəki «Satıcıya yaz» düyməsinə basın.','Henüz mesaj yok. İlan sayfasındaki «Satıcıya yaz» düğmesine basın.','Сообщений пока нет. Нажмите «Написать продавцу» в объявлении.','No messages yet. Tap “Message the seller” on a listing.'],
+chatPh:['Xabar yozing…','Mesaj yazın…','Mesaj yazın…','Напишите сообщение…','Write a message…'],
+chatSend:['Yuborish','Göndər','Gönder','Отправить','Send'],
+chatErr:['Yuborib bo‘lmadi. Birozdan so‘ng urinib ko‘ring.','Göndərmək olmadı. Bir azdan yenidən cəhd edin.','Gönderilemedi. Biraz sonra tekrar deneyin.','Не удалось отправить. Попробуйте позже.','Could not send. Try again shortly.'],
+chatRate:['Juda tez yozyapsiz, biroz kuting.','Çox tez yazırsınız, bir az gözləyin.','Çok hızlı yazıyorsunuz, biraz bekleyin.','Слишком часто, подождите немного.','You are sending too fast, wait a moment.'],
+chatYou:['Siz','Siz','Siz','Вы','You'],
+chatOpen:['Suhbat','Söhbət','Sohbet','Чат','Chat'],
+stillTitle:['E’lonlaringiz hali ham mavjudmi?','Elanlarınız hələ də mövcuddur?','İlanlarınız hâlâ mevcut mu?','Ваши объявления ещё актуальны?','Are your listings still available?'],
+stillNote:['14 kundan beri yangilanmagan. 30 kundan keyin ro‘yxatdan yashiriladi.','14 gündür yenilənməyib. 30 gündən sonra siyahıdan gizlədiləcək.','14 gündür güncellenmedi. 30 günden sonra listeden gizlenir.','Не обновлялось 14 дней. Через 30 дней скроется из списка.','Not renewed for 14 days. Hidden from lists after 30 days.'],
+stillYes:['Ha, mavjud','Bəli, mövcuddur','Evet, mevcut','Да, актуально','Yes, still available'],
+stillSold:['Sotildi','Satıldı','Satıldı','Продано','Sold'],
+stillDays:['kun','gün','gün','дн.','days'],
+imgBtn:['Story uchun rasm','Story üçün şəkil','Story için görsel','Картинка для сторис','Story image'],
+imgMk:['Rasm tayyorlanmoqda…','Şəkil hazırlanır…','Görsel hazırlanıyor…','Готовим картинку…','Creating image…'],
+imgHint:['Rasmni saqlang va Instagram, Telegram yoki WhatsApp storyga joylang.','Şəkli saxlayın və Instagram, Telegram və ya WhatsApp story-yə yerləşdirin.','Görseli kaydedip Instagram, Telegram veya WhatsApp hikâyesine ekleyin.','Сохраните картинку и выложите в сторис Instagram, Telegram или WhatsApp.','Save the image and post it to your Instagram, Telegram or WhatsApp story.'],
+imgSave:['Yuklab olish','Yüklə','İndir','Скачать','Download'],
+imgClose:['Yopish','Bağla','Kapat','Закрыть','Close'],
+imgShare:['Ulashish','Paylaş','Paylaş','Поделиться','Share'],
 chnTxt:['Kanallarimizga obuna bo‘ling — yangi e’lonlar va yangiliklar','Kanallarımıza abunə olun — yeni elanlar və yeniliklər','Kanallarımıza abone olun — yeni ilanlar ve haberler','Подписывайтесь на наши каналы — новые объявления и новости','Follow our channels for new listings and news'],
 official:['Rasmiy','Rəsmi','Resmi','Официал.','Official'],
 storyContact:['Bog‘lanish','Əlaqə','İletişim','Связаться','Contact'],
@@ -443,11 +475,11 @@ const pic=i=>i.img_url?`<img class="pic" src="${esc(i.img_url)}" alt="" loading=
 const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}${i.done?` <span class="badge">${t('doneBadge')}</span>`:''}</span></div></button>`;
 const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}<br><small>${esc(lastErr)}</small></p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
 const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
-const results=()=>{const r=rows.filter(i=>!i.done&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||!(i.price>0)||((i.currency||'UZS')===(f.cur||defCur())&&i.price<=+f.max))&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const results=()=>{const r=rows.filter(i=>!i.done&&!stale(i)&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||!(i.price>0)||((i.currency||'UZS')===(f.cur||defCur())&&i.price<=+f.max))&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
 const contactFields=(p,m)=>`<label>${t('country')}<select id="${p}country">${CTRY.map(c=>`<option value="${c}" ${(m.country||(L===1?'AZ':'UZ'))===c?'selected':''}>${t('c'+c)}</option>`).join('')}</select></label><span class="small">${t('countryHint')}</span><label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 / +994"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='4.5';
+const APPV='4.6';
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -476,7 +508,7 @@ const V={
 admin:()=>isAdmin?admView():V.home(),
 home:()=>`<section class="hero"><span class="chip">${t('nyChip')}</span><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>${storyStrip()}${invPromo()}${gamePromo()}${stats.done>0?`<p class="impact"><b>${stats.done}</b> ${t('impact')}</p>`:''}<button class="btn ghost" data-go="impact">${t('impBtn')}</button>${calcPromo()}<div class="chn"><a class="btn alt" href="https://t.me/qurilishqaytamobileapp" target="_blank" rel="noopener">Telegram</a><a class="btn alt" href="https://whatsapp.com/channel/0029VbEj7eZC1FuF3RRiTq1M" target="_blank" rel="noopener">WhatsApp</a></div><p class="small" style="text-align:center">${t('chnTxt')}</p>
 <h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
-<h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done).slice(0,6),'empty')}<p class="small" style="text-align:center;margin-top:16px">v${APPV}</p>`,
+<h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done&&!stale(r)).slice(0,6),'empty')}<p class="small" style="text-align:center;margin-top:16px">v${APPV}</p>`,
 search:()=>smode==='w'?wantsView():`<div class="stack">${segHtml()}<input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
 <div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${cityOptsAll(f.city)}</select></label></div>
 <div class="row"><label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label>${t('currency')}<select id="fcur">${curOpts(f.cur||defCur())}</select></label></div><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div><button class="btn ghost" data-act="ss-save">${t('ssSave')}</button><button class="btn ghost" data-go="wadd">${t('wantCta')}</button></div>`,
@@ -493,14 +525,14 @@ add:()=>user&&quota&&quota.quota<100000&&quota.used>=quota.quota?limitView():!us
 <div class="row"><label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="pcurrency">${curOpts(defCur())}</select></label></div>
 ${isAdmin?det('padm','Admin: başqası üçün elan',`<div class="adminbox"><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label class="check"><input id="pwa" type="checkbox">Bu nömrədə WhatsApp var</label><label>Satıcının Telegram-ı (boş ola bilər)<input id="ptg"></label></div>`):''}
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
-me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p>${myStat()}${qLine()}<button class="btn" data-go="buy">${t('buyBtn')}</button>${sLine()}<button class="btn alt" data-go="buyb">${t('blackBtn')}</button><button class="btn alt" data-go="invite">${t('invTitle')}</button><h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}${det('prof',t('editProf'),`<form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form>`)}${det('favs',t('favTitle')+' ('+rows.filter(r=>favs.has(r.id)).length+')',listHtml(rows.filter(r=>favs.has(r.id)),'favEmpty'))}${det('tgn',t('tgnTitle'),tgnBody())}${det('rev',t('videoTitle'),revCard())}<button class="btn ghost" data-act="logout">${t('logout')}</button></div>`,
+me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p>${myStat()}${qLine()}<button class="btn" data-go="buy">${t('buyBtn')}</button>${sLine()}<button class="btn alt" data-go="buyb">${t('blackBtn')}</button><button class="btn alt" data-go="invite">${t('invTitle')}</button>${stillBlock()}<h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}${det('prof',t('editProf'),`<form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form>`)}${det('favs',t('favTitle')+' ('+rows.filter(r=>favs.has(r.id)).length+')',listHtml(rows.filter(r=>favs.has(r.id)),'favEmpty'))}${det('tgn',t('tgnTitle'),tgnBody())}${det('rev',t('videoTitle'),revCard())}<button class="btn ghost" data-act="logout">${t('logout')}</button></div>`,
 detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
 return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${gallery(i)}${i.video_url?`<video class="vid" src="${esc(i.video_url)}" controls playsinline preload="metadata"></video>`:''}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
 <dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}${tick(i.owner)}</dd></dl><button class="btn ghost" data-seller="${esc(i.owner)}">${t('sellerBtn')}</button>
-${i.done?`<p class="note">${t('doneNote')}</p>`:''}${i.done&&!own?'':`<div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
+${i.done?`<p class="note">${t('doneNote')}</p>`:''}${!own&&!i.done?`<button class="btn" data-act="chat-new" data-lid="${esc(i.id)}">💬 ${t('chatWrite')}</button>`:''}${own?`<p class="small">👁 ${i.views||0}</p>`:''}${i.done&&!own?'':`<div class="phone">${esc(i.phone)}</div><a class="btn alt" href="tel:${esc(i.phone.replace(/[^+\d]/g,''))}">${t('call')}</a>
 ${i.wa&&waNum(i.phone).length>=9?`<a class="btn alt" href="https://wa.me/${waNum(i.phone)}" target="_blank" rel="noopener">${t('waBtn')}</a>`:''}${tgOk(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
 <button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>`}
-<button class="btn ghost favbtn" data-fav="${esc(i.id)}" aria-pressed="${favs.has(i.id)}">${favs.has(i.id)?'♥ '+t('faved'):'♡ '+t('fav')}</button><button class="btn ghost" id="share" data-id="${esc(i.id)}">${t('share')}</button>${tgLink(i)}
+<button class="btn ghost favbtn" data-fav="${esc(i.id)}" aria-pressed="${favs.has(i.id)}">${favs.has(i.id)?'♥ '+t('faved'):'♡ '+t('fav')}</button><button class="btn ghost" id="share" data-id="${esc(i.id)}">${t('share')}</button><button class="btn ghost" data-act="shareimg" data-id="${esc(i.id)}">${t('imgBtn')}</button>${tgLink(i)}
 ${own?`<button class="btn alt" data-act="done">${t(i.done?'reopen':'doneBtn')}</button>`:''}${own||isAdmin?matchBlock(i):''}
 <button class="btn ghost" id="${own?'del':'report'}">${t(own?'del':'report')}</button></div>`}};
 async function refreshAdmin(){
@@ -513,11 +545,16 @@ async function loadAdmin(){
  try{
   const [s,r,u,rv,gt]=await Promise.all([sb.rpc('admin_stats'),sb.from('reports').select('id,created_at,listing_id,listings(id,name,city,phone,person)').order('created_at',{ascending:false}).limit(300),sb.rpc('admin_users'),sb.rpc('admin_reviews'),sb.rpc('admin_game_top')]);
   if(s.error)throw s.error;if(r.error)throw r.error;if(u.error)throw u.error;
-  adm.stats=s.data;adm.reports=r.data;adm.users=u.data||[];adm.revs=rv.error?[]:(rv.data||[]);adm.games=gt.error?[]:(gt.data||[]);
+  adm.stats=s.data;adm.reports=r.data;adm.users=u.data||[];adm.revs=rv.error?[]:(rv.data||[]);adm.games=gt.error?[]:(gt.data||[]);try{const q=await sb.rpc('admin_stats2');adm.st2=q.error?null:q.data}catch{adm.st2=null}
   await fetchRows();
  }catch(e){errTxt(e);adm.err=lastErr}
  if(page==='admin')render();
 }
+function stats2Html(){const q=adm.st2;if(!q)return '<p class="note">Statistika yüklənmədi.</p>';
+ const tile=(l,v)=>`<div class="stat"><span class="small">${l}</span><b>${v}</b></div>`;
+ const bars=(a,l)=>{const mx=Math.max(1,...a.map(x=>x.n));return `<h4 style="margin:10px 0 4px">${l} <span class="small">(cəmi ${a.reduce((z,x)=>z+x.n,0)})</span></h4><div class="sbars">${a.map(x=>`<span title="${esc(x.d)}: ${x.n}" style="height:${Math.round(x.n/mx*100)}%"></span>`).join('')}</div><div class="small" style="display:flex;justify-content:space-between"><span>${esc((a[0]||{}).d||'')}</span><span>${esc((a[a.length-1]||{}).d||'')}</span></div>`};
+ const hb=(a,l)=>{const mx=Math.max(1,...a.map(x=>x.n));return `<h4 style="margin:10px 0 4px">${l}</h4>${a.map(x=>`<div class="hb"><span class="small">${esc(x.k&&T[x.k]?t(x.k):(x.k||'—'))}</span><div style="width:${Math.max(2,Math.round(x.n/mx*100))}%"></div><b>${x.n}</b></div>`).join('')}`};
+ return `<div class="stats">${tile('İstifadəçilər',q.users)}${tile('Aktiv elan',q.active)}${tile('Baxış',q.views)}${tile('Söhbət',q.chats)}${tile('Mesaj',q.messages)}${tile('Story',q.stories)}</div>${bars(q.users_day||[],'Yeni istifadəçilər')}${bars(q.listings_day||[],'Yeni elanlar')}${bars(q.msgs_day||[],'Mesajlar')}${hb(q.by_cat||[],'Kateqoriyalar')}${hb(q.by_city||[],'Şəhərlər')}<h4 style="margin:10px 0 4px">Ən çox baxılan</h4>${(q.top||[]).map(x=>`<button class="btn ghost" data-open="${esc(x.id)}">${esc(x.name)} · 👁 ${x.v}</button>`).join('')||'<p class="note">Hələ baxış yoxdur.</p>'}`}
 function admView(){
  const s=adm.stats||{},stat=(l,v)=>`<div class="stat"><span class="small">${l}</span><b>${v??'…'}</b></div>`;
  const groups={};adm.reports.forEach(r=>{(groups[r.listing_id]=groups[r.listing_id]||{l:r.listings,n:0}).n++});
@@ -526,7 +563,7 @@ function admView(){
  const usr=(adm.users||[]).map(u=>`<div class="urow"><b>${esc(u.name||'(adsız)')}${u.verified?TICK:''}${u.black?BTICK:''}</b><span class="small">${esc(u.email)} · ${esc(u.phone)} · ${fmt(u.created_at)} · ${u.listings} elan · bu ay ${u.used}/${u.quota>=100000?'∞':u.quota}${u.verified?' · tik: '+(u.until?fmt(u.until)+'-dək':'daimi'):''}${u.black?' · qara tik: '+(u.black_until?fmt(u.black_until)+'-dək':'daimi'):''} · story ${u.story_used}${u.invited>0?` · dəvət: ${u.invited_ok}/${u.invited} (hədiyyə ${u.ref_rewards})`:''}</span><div class="row"><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="15" data-q="20">+15 gün</button><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="30" data-q="30">+1 ay</button><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="365" data-q="30">+1 il</button></div><div class="row"><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="36500" data-q="1000">Daimi</button><button class="btn ghost" data-act="adm-grant" data-id="${esc(u.id)}" data-days="0" data-q="0" style="color:var(--bad)">Tiki al</button></div><div class="row"><button class="btn ghost" data-act="adm-black" data-id="${esc(u.id)}" data-days="30">Qara tik +1 ay</button><button class="btn ghost" data-act="adm-black" data-id="${esc(u.id)}" data-days="36500">Qara tik daimi</button><button class="btn ghost" data-act="adm-black" data-id="${esc(u.id)}" data-days="0" style="color:var(--bad)">Qara tiki al</button></div></div>`).join('')||'<p class="note">İstifadəçi yoxdur.</p>';
  const revs=(adm.revs||[]).map(r=>`<div class="urow"><b>${esc(r.name||'(adsız)')}</b><span class="small">${esc(r.email)} · ${fmt(r.created_at)} · ${esc(r.status)}</span><a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.slice(0,60))}</a>${r.status==='pending'?`<div class="row"><button class="btn" data-act="adm-rev" data-id="${esc(r.id)}" data-ok="1">Təsdiqlə +15 gün</button><button class="btn ghost" data-act="adm-rev" data-id="${esc(r.id)}" data-ok="0" style="color:var(--bad)">Rədd et</button></div>`:''}</div>`).join('')||'<p class="note">Video rəy yoxdur.</p>';
  const all=rows.map(i=>`<div class="arow"><b>${esc(i.name)}</b><span class="small">${esc(i.city)} · ${esc(i.person)} · ${esc(i.phone)} · ${new Date(i.created_at).toLocaleDateString()}</span><div class="row"><button class="btn ghost" data-open="${esc(i.id)}">Bax</button><button class="btn ghost" data-act="adm-del" data-id="${esc(i.id)}" style="color:var(--bad)">Sil</button></div></div>`).join('')||'<p class="note">Elan yoxdur.</p>';
- return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}${det('a-game','Oyun liderləri (bu ay)',(adm.games||[]).map(x=>`<div class="urow"><b>${esc(x.game)} · ${x.score}</b><span class="small">${esc(x.name||'(adsız)')} · ${esc(x.email)}</span><button class="btn ghost" data-act="adm-black" data-id="${esc(x.uid)}" data-days="30">Qara tik +1 ay</button></div>`).join('')||'<p class="note">Bu ay hələ oyun yoxdur.</p>')}${det('a-rev','Video rəylər ('+(adm.revs||[]).filter(r=>r.status==='pending').length+' gözləyir)',revs,(adm.revs||[]).some(r=>r.status==='pending'))}${det('a-usr','İstifadəçilər ('+(adm.users||[]).length+')',usr,true)}${det('a-rep','Şikayətlər ('+Object.keys(groups).length+')',rep,Object.keys(groups).length>0)}${det('a-all','Bütün elanlar ('+rows.length+')',all,false)}</div>`
+ return `<div class="stack"><h2>Admin panel</h2><div class="stats">${stat('Elanlar',s.listings)}${stat('İstifadəçilər',s.users)}${stat('Şikayətlər',s.reports)}${stat('Son 7 gün',s.week)}</div><button class="btn ghost" data-act="adm-refresh">↻ Yenilə</button>${adm.err?`<p class="err" role="alert">${esc(adm.err)}</p>`:''}${det('a-st2','Statistika (14 gün)',stats2Html(),true)}${det('a-game','Oyun liderləri (bu ay)',(adm.games||[]).map(x=>`<div class="urow"><b>${esc(x.game)} · ${x.score}</b><span class="small">${esc(x.name||'(adsız)')} · ${esc(x.email)}</span><button class="btn ghost" data-act="adm-black" data-id="${esc(x.uid)}" data-days="30">Qara tik +1 ay</button></div>`).join('')||'<p class="note">Bu ay hələ oyun yoxdur.</p>')}${det('a-rev','Video rəylər ('+(adm.revs||[]).filter(r=>r.status==='pending').length+' gözləyir)',revs,(adm.revs||[]).some(r=>r.status==='pending'))}${det('a-usr','İstifadəçilər ('+(adm.users||[]).length+')',usr,true)}${det('a-rep','Şikayətlər ('+Object.keys(groups).length+')',rep,Object.keys(groups).length>0)}${det('a-all','Bütün elanlar ('+rows.length+')',all,false)}</div>`
 }
 V.buy=()=>{
  if(!user)return `<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`;
@@ -664,8 +701,55 @@ const CGROUPS=[['conv','Konvertorlar|Çeviricilər|Dönüştürücüler|Конв
 
 
 let calcOpen=null,calcOut=null,calcVals={};
+let chatUnread=0,chats=[],chatCur=null,chatInfo=null,chatLast=0,chatTimer=0,chatItems=[],viewed=new Set(),chatBusy=false;
+const dAgo=i=>Math.floor((Date.now()-new Date(i.renewed_at||i.created_at))/864e5);
+const stale=i=>dAgo(i)>30;
+
 const cinput=(c,f)=>{const sv=calcVals[c.id]&&calcVals[c.id][f.k],val=sv!==undefined?sv:f.d;
  return f.t==='s'?`<label>${esc(CT(f.l))}<select id="cf_${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(val)?'selected':''}>${esc(CT(o[1]))}</option>`).join('')}</select></label>`:`<label>${esc(CT(f.l))}<input id="cf_${f.k}" inputmode="decimal" value="${esc(val)}"></label>`};
+
+V.msg=()=>{if(!user)return `<div class="stack"><p class="note">${t('regFirst')}</p>${authView()}</div>`;
+ return `<div class="stack"><h2>${t('chatTitle')}</h2>${chats.length?`<div class="chl">${chats.map(c=>`<button class="chi" data-chat="${esc(c.id)}"><b>${esc(c.other_name||'—')}</b><span class="small">${esc(c.lname)}</span><span class="small">${esc(c.last_body||'')}</span>${c.unread>0?`<span class="un">${c.unread}</span>`:''}</button>`).join('')}</div>`:`<p class="note">${t('chatEmpty')}</p>`}</div>`};
+V.chat=()=>{if(!user)return V.msg();const nm=chatInfo?esc(chatInfo.other_name||''):'';
+ return `<div class="stack"><button class="btn ghost" data-go="msg">← ${t('back')}</button><h2>${nm||t('chatOpen')}</h2>${chatInfo?`<button class="btn ghost" data-open="${esc(chatInfo.listing_id)}">${esc(chatInfo.lname)}</button>`:''}<div class="cmsgs" id="cmsgs" aria-live="polite"></div><p class="err" id="cerr" role="alert"></p><form class="cform" id="cform2" novalidate><input id="cin" maxlength="1000" placeholder="${t('chatPh')}" autocomplete="off"><button class="btn">${t('chatSend')}</button></form></div>`};
+function chatPaint(){const b=$('cmsgs');if(!b)return;const near=b.scrollHeight-b.scrollTop-b.clientHeight<80;
+ b.innerHTML=chatItems.map(m=>`<div class="cm ${m.mine?'me':''}">${esc(m.body)}<i>${new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</i></div>`).join('');
+ if(near||b.dataset.first!=='1'){b.scrollTop=b.scrollHeight;b.dataset.first='1'}}
+async function chatPull(){if(!sb||!user||!chatCur||page!=='chat')return;
+ try{const r=await sb.rpc('chat_msgs',{cid:chatCur,since:chatLast});if(r.error||!r.data)return;if(r.data.length){chatItems=chatItems.concat(r.data);chatLast=r.data[r.data.length-1].id;chatPaint()}}catch{}}
+async function openChat(cid){chatCur=cid;chatItems=[];chatLast=0;chatInfo=null;prev='msg';go('chat');
+ try{const r=await sb.rpc('chat_info',{cid});if(!r.error&&r.data&&r.data[0]){chatInfo=r.data[0];if(page==='chat'){const v=$('view'),inp=$('cin')?$('cin').value:'';render();if($('cin'))$('cin').value=inp}}}catch{}
+ await chatPull();chatPaint();clearInterval(chatTimer);chatTimer=setInterval(()=>{if(page!=='chat'){clearInterval(chatTimer);return}chatPull()},4000);loadUnread()}
+async function loadChats(){if(!sb||!user)return;try{const r=await sb.rpc('chat_list');if(!r.error&&r.data){chats=r.data;if(page==='msg')render()}}catch{}}
+async function loadUnread(){if(!sb||!user){chatUnread=0;return}
+ try{const r=await sb.rpc('chat_unread');if(!r.error&&typeof r.data==='number'){chatUnread=r.data;const e=$('msgbdg');if(e){e.hidden=chatUnread<=1&&chatUnread<1;e.hidden=chatUnread<1;e.textContent=chatUnread>99?'99+':chatUnread}}}catch{}}
+setInterval(()=>{if(user&&!document.hidden){loadUnread();if(page==='msg')loadChats()}},25000);
+const seeView=id=>{if(!sb||viewed.has(id))return;viewed.add(id);try{Promise.resolve(sb.rpc('bump_view',{lid:id})).catch(()=>{})}catch{}};
+const stillBlock=()=>{const m=rows.filter(r=>user&&r.owner===user.id&&!r.done&&dAgo(r)>=14);if(!m.length)return '';
+ return `<div class="still"><b>${t('stillTitle')}</b><span class="small">${t('stillNote')}</span>${m.map(r=>`<div class="stack"><span><b>${esc(r.name)}</b> · ${dAgo(r)} ${t('stillDays')}</span><div class="row"><button class="btn" data-act="renew" data-id="${esc(r.id)}">${t('stillYes')}</button><button class="btn ghost" data-act="sold" data-id="${esc(r.id)}">${t('stillSold')}</button></div></div>`).join('')}</div>`};
+function wrapTxt(c,txt,mw,maxL){const w=String(txt).split(/\s+/),out=[];let ln='';for(const x of w){const tt=ln?ln+' '+x:x;if(c.measureText(tt).width>mw&&ln){out.push(ln);ln=x}else ln=tt}if(ln)out.push(ln);if(out.length>maxL){out.length=maxL;out[maxL-1]=out[maxL-1].replace(/.{0,2}$/,'…')}return out}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function makeShareImg(i){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f4c55');g.addColorStop(1,'#0a2f35');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#f5b50a';c.font='800 54px system-ui,Arial,sans-serif';c.textAlign='center';c.fillText(L===0?'QURILISH QAYTA':'QURİLİŞ QAYTA',W/2,130);
+ c.fillStyle='rgba(255,255,255,.7)';c.font='600 32px system-ui,Arial,sans-serif';c.fillText('♻ '+(['Qurilish qoldiqlari','Tikinti qalıqları','İnşaat artıkları','Остатки стройматериалов','Leftover building materials'][L]),W/2,184);
+ const px=60,py=240,pw=960,ph=900;rrect(c,px,py,pw,ph,40);c.save();c.clip();c.fillStyle='#14393f';c.fillRect(px,py,pw,ph);
+ try{const img=await new Promise((res,rej)=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>res(m);m.onerror=rej;m.src=i.img_url;setTimeout(rej,8000)});
+  const sc=Math.max(pw/img.width,ph/img.height),dw=img.width*sc,dh=img.height*sc;c.drawImage(img,px+(pw-dw)/2,py+(ph-dh)/2,dw,dh)}catch{c.fillStyle='rgba(255,255,255,.15)';c.font='700 160px system-ui';c.fillText('🏗',W/2,py+ph/2+50)}
+ c.restore();
+ c.textAlign='left';c.fillStyle='#fff';c.font='800 70px system-ui,Arial,sans-serif';const nl=wrapTxt(c,i.name,pw,3);nl.forEach((x,k)=>c.fillText(x,px,1240+k*84));
+ let y=1240+nl.length*84+10;
+ const pr=money(i);c.font='800 64px system-ui,Arial,sans-serif';const pwd=c.measureText(pr).width+70;rrect(c,px,y,pwd,100,50);c.fillStyle=i.price>0?'#f5b50a':'#35c27a';c.fill();c.fillStyle='#1d1a0c';c.fillText(pr,px+35,y+72);
+ c.fillStyle='rgba(255,255,255,.85)';c.font='600 40px system-ui,Arial,sans-serif';c.fillText('📍 '+i.city+' · '+i.qty+' '+t(i.unit),px,y+170);
+ c.textAlign='center';rrect(c,px,1700,pw,120,60);c.fillStyle='#fff';c.fill();c.fillStyle='#0f4c55';c.font='800 40px system-ui,Arial,sans-serif';c.fillText('turgut2005.github.io/qurilis-qayta-app',W/2,1774);
+ return await new Promise(r=>cv.toBlob(r,'image/png'))}
+async function shareImgFlow(i){const bt=document.querySelector('[data-act="shareimg"]');if(bt){bt.disabled=true;bt.textContent=t('imgMk')}
+ try{const bl=await makeShareImg(i);if(!bl)throw 0;const f=new File([bl],'qurilish-qayta.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:i.name,text:shareUrl(i)});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const u=URL.createObjectURL(bl),o=document.createElement('div');o.className='imgov';o.innerHTML=`<div class="box"><img src="${u}" alt=""><p class="small" style="color:#fff;text-align:center">${t('imgHint')}</p><a class="btn" href="${u}" download="qurilish-qayta.png">${t('imgSave')}</a><button class="btn ghost" style="color:#fff" id="imgx">${t('imgClose')}</button></div>`;
+  document.body.appendChild(o);o.querySelector('#imgx').onclick=()=>{o.remove();URL.revokeObjectURL(u)}
+ }catch{}finally{if(bt){bt.disabled=false;bt.textContent=t('imgBtn')}}}
 V.calc=()=>{
  if(!calcOpen)return `<div class="stack"><button class="btn ghost" data-go="home">← ${t('back')}</button><h2>${t('calcBtn')}</h2><p class="small">${t('calcSub')}</p>${CGROUPS.map(g=>`<h3>${esc(CT(g[1]))}</h3><div class="clist">${CALCS.filter(c=>c.g===g[0]).map(c=>`<button class="btn ghost" data-calco="${c.id}">${esc(CT(c.t))}</button>`).join('')}</div>`).join('')}</div>`;
  const c=CALCS.find(x=>x.id===calcOpen),o=calcOut;
@@ -808,7 +892,7 @@ function gMemory(box,setScore,over){
    else setTimeout(()=>{a.classList.remove('on');c.classList.remove('on');open=[];lock=false},700)}});
  return ()=>clearInterval(iv)}
 const gamePromo=()=>`<button class="gamecard" data-go="games">${svg('brick')}<span><b>${t('gamesBtn')}</b><span>${t('gamesSub')}</span></span></button>`;
-const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6',admin:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
+const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',add:'M12 4v16M4 12h16',msg:'M4 5h16v11H9l-5 4z',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6',admin:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
 const PAY={wa:'998507836915',tg:'turguthaziyev',plans:[{k:'plan30',price:'$5'},{k:'plan365',price:'$50'}]};
 const fold={};const det=(k,title,body,def)=>`<details class="fold" data-fold="${k}" ${(k in fold?fold[k]:def)?'open':''}><summary>${title}</summary><div class="foldbody">${body}</div></details>`;
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold)fold[d.dataset.fold]=d.open},true);
@@ -821,13 +905,13 @@ function render(){bannerRender();
  $('brand').textContent=L===0?'QURILISH QAYTA':'QURİLİŞ QAYTA';
  $('lang').value=L;if(window.qqSnowSync)qqSnowSync();
  $('view').innerHTML=sb?V[page]():'<p class="note">Sayt hələ Supabase-ə qoşulmayıb: config.js faylında url və key boşdur.</p>';
- $('tabs').innerHTML=Object.keys(ICON).filter(k=>k!=='admin'||isAdmin).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}</button>`).join('');
+ $('tabs').innerHTML=Object.keys(ICON).filter(k=>k!=='admin'||isAdmin).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}${k==='msg'?`<i class="bdg" id="msgbdg" ${chatUnread>0?'':'hidden'}>${chatUnread>99?'99+':chatUnread}</i>`:''}</button>`).join('');
 }
 const navIdx=p=>{const i=Object.keys(ICON).indexOf(p);return i<0?50:i};
 function slideIn(dir){const v=$('view');if(!v||!v.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  v.animate([{opacity:0,transform:`translateX(${dir*56}px) scale(.985)`},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.22,.8,.26,1)'});
  [...v.firstElementChild?(v.firstElementChild.children||[]):[]].slice(0,9).forEach((c,i)=>c.animate&&c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:70+i*45,easing:'cubic-bezier(.22,.8,.26,1)',fill:'backwards'}))}
-const go=p=>{if(p==='calc'&&page!=='calc'){calcOpen=null;calcOut=null}const old=page,dir=navIdx(p)>=navIdx(old)?1:-1;page=p;render();if(p!==old)slideIn(dir);scrollTo(0,0);if(p==='admin')loadAdmin();if(p==='sadd')loadSq();if(p==='invite')loadRef();if(p==='impact')loadImpact();if(p==='games')loadGames();if(p==='me'||p==='search')loadUserData();if(p==='add'||p==='me'){loadQuota();if(p==='me')loadMyRev()}};
+const go=p=>{if(p==='calc'&&page!=='calc'){calcOpen=null;calcOut=null}const old=page,dir=navIdx(p)>=navIdx(old)?1:-1;page=p;render();if(p!==old)slideIn(dir);scrollTo(0,0);if(p==='admin')loadAdmin();if(p==='msg'){loadChats();loadUnread()}if(p!=='chat')clearInterval(chatTimer);if(p==='sadd')loadSq();if(p==='invite')loadRef();if(p==='impact')loadImpact();if(p==='games')loadGames();if(p==='me'||p==='search')loadUserData();if(p==='add'||p==='me'){loadQuota();if(p==='me')loadMyRev()}};
 let fetchTry=0;
 async function fetchRows(){
  if(!rows.length)state='load';
@@ -841,10 +925,11 @@ async function fetchRows(){
  if(['home','search','me'].includes(page)&&!document.activeElement?.closest?.('form'))render();
 }
 async function openHash(){
+ const cm=location.hash.match(/^#chat-([\w-]{8,64})$/);if(cm&&sb){if(user)openChat(cm[1]);else{page='msg';render()}return}
  const m=location.hash.match(/^#e-([\w-]{8,64})$/);if(!m||!sb)return;
  let i=rows.find(x=>x.id===m[1]);
  if(!i){try{const r=await sb.from('listings').select('*').eq('id',m[1]).limit(1);if(r.data&&r.data[0]){i=r.data[0];rows=[...rows,i]}}catch{}}
- if(i){cur=i.id;prev='home';page='detail';render();scrollTo(0,0)}
+ if(i){cur=i.id;prev='home';seeView(cur);page='detail';render();scrollTo(0,0)}
 }
 addEventListener('hashchange',openHash);
 document.addEventListener('click',e=>{if(e.target.id==='getappx'){appHide=true;try{sessionStorage.setItem('noapp','1')}catch{}bannerRender()}});
@@ -852,7 +937,12 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){if(b.dataset.go==='add'||b.dataset.go==='sadd'){draftBlob=null;draftUrl='';draftExtra=[];draftExtraUrls=[];draftVid=null}go(b.dataset.go)}
  else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:'',max:'',cur:'',free:false};go('search')}
- else if(b.dataset.open){prev=page;cur=b.dataset.open;go('detail')}
+ else if(b.dataset.open){prev=page;cur=b.dataset.open;seeView(cur);go('detail')}
+ else if(b.dataset.chat){openChat(b.dataset.chat)}
+ else if(b.dataset.act==='chat-new'){if(!user){go('me');return}b.disabled=true;try{const r=await sb.rpc('chat_open',{lid:b.dataset.lid});if(r.error)throw r.error;await openChat(r.data)}catch(e){errTxt(e);b.disabled=false;b.textContent=t('netErr')}}
+ else if(b.dataset.act==='shareimg'){const i=rows.find(x=>x.id===b.dataset.id);if(i)shareImgFlow(i)}
+ else if(b.dataset.act==='renew'){b.disabled=true;try{const r=await sb.rpc('listing_renew',{lid:b.dataset.id});if(r.error)throw r.error;const i=rows.find(x=>x.id===b.dataset.id);if(i)i.renewed_at=new Date().toISOString();render()}catch(e){errTxt(e);b.disabled=false;b.textContent=t('netErr')}}
+ else if(b.dataset.act==='sold'){b.disabled=true;try{const r=await sb.from('listings').update({done:true,done_at:new Date().toISOString()}).eq('id',b.dataset.id).select('id');if(r.error)throw r.error;const i=rows.find(x=>x.id===b.dataset.id);if(i){i.done=true;i.done_at=new Date().toISOString()}try{const st=await sb.rpc('public_stats');if(!st.error&&st.data)stats=st.data}catch{}render()}catch(e){errTxt(e);b.disabled=false;b.textContent=t('netErr')}}
  else if(b.dataset.story){openStory(b.dataset.story)}
  else if(b.dataset.game){openGame(b.dataset.game)}
  else if(b.dataset.calco){calcOpen=b.dataset.calco;calcOut=null;render();scrollTo(0,0)}
@@ -975,6 +1065,8 @@ document.addEventListener('change',e=>{
  }
 });
 document.addEventListener('submit',async e=>{
+ if(e.target.id==='cform2'){e.preventDefault();if(!sb||!user||!chatCur||chatBusy)return;const inp=$('cin'),tx=inp.value.trim();if(!tx)return;chatBusy=true;$('cerr').textContent='';
+  try{const r=await sb.rpc('chat_send',{cid:chatCur,txt:tx});if(r.error)throw r.error;inp.value='';await chatPull()}catch(er){$('cerr').textContent=/rate/.test(String(er&&er.message))?t('chatRate'):t('chatErr')}finally{chatBusy=false}return}
  e.preventDefault();if(!sb)return;
  const v=id=>$(id).value.trim(),show=k=>{$('err').textContent=T[k]?t(k)+(k==='netErr'&&lastErr?' ['+lastErr+']':''):k};
  if(e.target.id==='auth'){
@@ -1071,7 +1163,7 @@ document.addEventListener('submit',async e=>{
  sync();start();window.qqSnowSync=sync;
 })();
 function checkVersion(){try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{x=(x||'').trim();if(/^[\w.-]{1,20}$/.test(x)&&x!==APPV&&!location.search.includes('v='+x))location.replace(location.pathname+'?v='+encodeURIComponent(x)+location.hash)}).catch(()=>{})}catch{}}
-(()=>{const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select');
+(()=>{const ok=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,.imgov');
  ['contextmenu','copy','cut','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!ok(e))e.preventDefault()}));
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','s','u','p'].includes((e.key||'').toLowerCase())&&!ok(e))e.preventDefault()})})();
 (async()=>{
@@ -1081,7 +1173,7 @@ function checkVersion(){try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).
  render();
  if(!sb)return;
  fetchRows();
- const kick=()=>setTimeout(async()=>{const was=isAdmin;loadQuota();claimRef();loadUserData();await refreshAdmin();if(was!==isAdmin)render()},0);
+ const kick=()=>setTimeout(async()=>{const was=isAdmin;loadQuota();loadUnread();claimRef();loadUserData();await refreshAdmin();if(was!==isAdmin)render()},0);
  try{sb.auth.onAuthStateChange((ev,ss)=>{const nu=ss&&ss.user||null,ch=(nu&&nu.id)!==(user&&user.id);user=nu;if(ev==='TOKEN_REFRESHED')return;if(ch)render();kick()})}catch{}
  try{const u=await Promise.race([sb.auth.getSession().then(r=>r.data.session?r.data.session.user:null,()=>undefined),new Promise(r=>setTimeout(()=>r(undefined),3500))]);if(u!==undefined){const ch=(u&&u.id)!==(user&&user.id);user=u;if(ch)render()}}catch{}
  kick();
