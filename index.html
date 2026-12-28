@@ -126,17 +126,30 @@ img,video,a{-webkit-user-drag:none}
 .stars{display:flex;gap:4px}.stars button{border:0;background:none;font-size:30px;line-height:1;color:#c9c9c9;cursor:pointer;padding:2px}.stars button.on{color:#f5b50a}
 .rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}.rcm{border-top:1px solid var(--line);padding-top:6px;font-size:14px}.rstar{color:#f5b50a;letter-spacing:1px}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mrow .btn{margin:0;padding:9px;font-size:13px}
-</style></head><body>
+.topb{background:#f5b50a;color:#241a00}.shopc{display:flex;gap:12px;align-items:center}.shopc img,.shoplogo{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}.shopc h2{margin:0}#offbar{position:sticky;top:0;z-index:60;background:#b3261e;color:#fff;text-align:center;padding:6px 10px;font-size:13px}#phint .btn{padding:4px 10px;margin-left:4px}</style></head><body>
 <div class="app">
 <header><span class="brand" id="brand"></span><div class="hdr"><button type="button" id="snowbtn" aria-pressed="true" aria-label="Snow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></button><select id="lang" aria-label="Language"><option value="0">O‘zbek</option><option value="1">Azərbaycan</option><option value="2">Türkçe</option><option value="3">Русский</option><option value="4">English</option></select></div></header>
 <div id="getapp" class="getapp" hidden></div>
-<main id="view"></main>
+<div id="offbar" hidden></div><main id="view"></main>
 </div>
 <nav><div id="tabs"></div></nav>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 const T={
+phHint:['Narx tavsiyasi: {lo}–{hi} {c} (o‘rtacha {m}; {n} ta e’lon)','Qiymət tövsiyəsi: {lo}–{hi} {c} (orta {m}; {n} elan)','Fiyat önerisi: {lo}–{hi} {c} (ortalama {m}; {n} ilan)','Рекомендуемая цена: {lo}–{hi} {c} (средняя {m}; {n} объявл.)','Suggested price: {lo}–{hi} {c} (median {m}; {n} listings)'],
+phAll:['Butun platforma bo‘yicha','Bütün platforma üzrə','Tüm platform genelinde','По всей платформе','Across the whole platform'],
+phUse:['O‘rtacha narxni qo‘yish','Orta qiyməti yaz','Ortalama fiyatı yaz','Подставить среднюю','Use the median'],
+topSec:['Top e’lonlar','Top elanlar','Top ilanlar','Топ объявления','Top listings'],
+topBuy:['Top qilish (reklama)','Top et (reklam)','Top yap (reklam)','Сделать топ (реклама)','Make it Top (promo)'],
+topOn:['Top e’lon','Top elan','Top ilan','Топ объявление','Top listing'],
+topTxt:['Salom! Mening e’lonimni Top qilmoqchiman: ','Salam! Elanımı Top etmək istəyirəm: ','Merhaba! İlanımı Top yapmak istiyorum: ','Здравствуйте! Хочу сделать объявление топ: ','Hi! I want to make my listing Top: '],
+shopTitle:['Do‘kon profili','Mağaza profili','Mağaza profili','Профиль магазина','Shop profile'],
+shopName:['Do‘kon nomi (bo‘sh = o‘chirish)','Mağaza adı (boş = sil)','Mağaza adı (boş = sil)','Название магазина (пусто = удалить)','Shop name (empty = remove)'],
+shopAbout:['Qisqacha tavsif','Qısa təsvir','Kısa açıklama','Краткое описание','Short description'],
+shopLogo:['Logotip (rasm)','Loqo (şəkil)','Logo (resim)','Логотип (фото)','Logo (image)'],
+shopSaved:['Saqlandi ✓','Saxlanıldı ✓','Kaydedildi ✓','Сохранено ✓','Saved ✓'],
+offBar:['Internet yo‘q. Saqlangan e’lonlar ko‘rsatilmoqda.','İnternet yoxdur. Saxlanmış elanlar göstərilir.','İnternet yok. Kayıtlı ilanlar gösteriliyor.','Нет интернета. Показаны сохранённые объявления.','You are offline. Showing saved listings.'],
 storyAdd:['Story','Story','Hikaye','Story','Story'],
 storyYou:['Story qo‘shish','Story əlavə et','Hikaye ekle','Добавить story','Add story'],
 storyTitle:['Yangi story','Yeni story','Yeni hikaye','Новая story','New story'],
@@ -511,14 +524,27 @@ const defCur=()=>{const c=load('cur',null);return CURS.includes(c)?c:['UZS','AZN
 const curOpts=sel=>CURS.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c} · ${csym(c)}</option>`).join('');
 const money=i=>i.price>0?`${Number(i.price).toLocaleString('ru-RU')} ${csym(i.currency)}`:t('free');
 const pic=i=>i.img_url?`<img class="pic" src="${esc(i.img_url)}" alt="" loading="lazy">`:svg(i.cat,'pic');
-const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}${i.done?` <span class="badge">${t('doneBadge')}</span>`:''}</span></div></button>`;
+const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${esc(i.name)}</b><span class="price ${i.price>0?'':'free'}">${money(i)}</span><span class="small">${esc(i.city)} · ${i.qty} ${t(i.unit)}${tick(i.owner)}${i.done?` <span class="badge">${t('doneBadge')}</span>`:''}${isTop(i)&&!i.done?` <span class="badge topb">★ TOP</span>`:''}</span></div></button>`;
 const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}<br><small>${esc(lastErr)}</small></p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
 const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
-const results=()=>{const r=rows.filter(i=>!i.done&&!stale(i)&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||!(i.price>0)||((i.currency||'UZS')===(f.cur||defCur())&&i.price<=+f.max))&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+const results=()=>{const r=rows.filter(i=>!i.done&&!stale(i)&&(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||!(i.price>0)||((i.currency||'UZS')===(f.cur||defCur())&&i.price<=+f.max))&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(prio(r),rows.length?'none':'empty')};
 const tgClean=x=>(x||'').trim().replace(/^@|^https?:\/\/t\.me\//,''),tgOk=x=>/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(x);
 const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d};
 const contactFields=(p,m)=>`<label>${t('country')}<select id="${p}country">${CTRY.map(c=>`<option value="${c}" ${(m.country||(L===1?'AZ':'UZ'))===c?'selected':''}>${t('c'+c)}</option>`).join('')}</select></label><span class="small">${t('countryHint')}</span><label>${t('you')}<input id="${p}name" maxlength="60" value="${esc(m.name)}" autocomplete="name"></label><label>${t('phone')}<input id="${p}phone" type="tel" maxlength="25" value="${esc(m.phone)}" placeholder="+998 / +994"></label><label class="check"><input id="${p}wa" type="checkbox" ${m.wa?'checked':''}>${t('wa')}</label><label>${t('tg')}<input id="${p}tg" maxlength="40" value="${esc(m.tg)}" placeholder="@username"></label><span class="small">${t('tgHint')}</span>`;
-const APPV='5.0';
+const APPV='5.1';
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}f.city=load('city','');
+const isTop=i=>!!(i.top_until&&new Date(i.top_until)>Date.now());
+const myCity=()=>load('city','');
+const rank=i=>(isTop(i)?2:0)+(myCity()&&i.city===myCity()?1:0);
+const prio=arr=>arr.map((x,k)=>[x,k]).sort((a,b)=>rank(b[0])-rank(a[0])||a[1]-b[1]).map(a=>a[0]);
+let shops={},shopReq=new Set();
+const shopLogoUrl=sh=>sh&&sh.logo_path&&sb?sb.storage.from('photos').getPublicUrl(sh.logo_path).data.publicUrl:'';
+async function loadShop(uid,force){if(!sb||!uid||(shopReq.has(uid)&&!force))return;shopReq.add(uid);try{const r=await sb.rpc('shop_get',{uid});if(!r.error){shops[uid]=r.data||null;if(['seller','me'].includes(page)){const sc=scrollY;render();scrollTo(0,sc)}}}catch{}}
+let phTm=0;
+function priceHint(){clearTimeout(phTm);phTm=setTimeout(async()=>{const el=$('phint');if(!el||!sb)return;const g=id=>($(id)||{}).value;const cur=g('pcurrency')||'UZS';try{const r=await sb.rpc('price_hint',{c:g('pcat'),u:g('punit'),cur,ct:g('pcity')});const d=r.data;if(r.error||!d||!(d.n>=3)||!$('phint')){if($('phint'))$('phint').innerHTML='';return}const fm=x=>Number(x).toLocaleString('ru-RU');$('phint').innerHTML=t('phHint').replace('{lo}',fm(d.lo)).replace('{hi}',fm(d.hi)).replace('{c}',csym(cur)).replace('{m}',fm(d.med)).replace('{n}',d.n)+(d.scope==='all'?' · '+t('phAll'):'')+` <button type="button" class="btn ghost" data-act="ph-use" data-v="${d.med}">${t('phUse')}</button>`}catch{}},350)}
+const offSync=()=>{const b=$('offbar');if(b){b.hidden=navigator.onLine!==false;b.textContent=t('offBar')}};
+addEventListener('online',offSync);addEventListener('offline',offSync);
+
 const segHtml=()=>`<div class="row"><button class="btn ${smode==='l'?'alt':'ghost'}" data-smode="l">${t('tabListings')}</button><button class="btn ${smode==='w'?'alt':'ghost'}" data-smode="w">${t('tabWants')} (${wants.filter(w=>!w.done).length})</button></div>`;
 const wantMoney=w=>w.budget>0?`${Number(w.budget).toLocaleString('ru-RU')} ${csym(w.currency)}`:'';
 const wantCard=w=>`<button class="item" data-wopen="${esc(w.id)}">${svg(w.cat,'pic')}<div><b>${esc(w.name)}</b>${w.budget>0?`<span class="price">${wantMoney(w)}</span>`:''}<span class="small">${esc(w.city)}${w.qty?' · '+w.qty:''}${tick(w.owner)}</span></div></button>`;
@@ -547,7 +573,7 @@ const V={
 admin:()=>isAdmin?admView():V.home(),
 home:()=>`<section class="hero"><span class="chip">${t('nyChip')}</span><h2>${t('slogan')}</h2><button class="btn" data-go="add">${t('addBig')}</button><button class="btn ghost" style="color:inherit" data-go="search">${t('findBig')}</button></section>${storyStrip()}${invPromo()}${gamePromo()}${stats.done>0?`<p class="impact"><b>${stats.done}</b> ${t('impact')}</p>`:''}<button class="btn ghost" data-go="impact">${t('impBtn')}</button>${calcPromo()}<div class="chn"><a class="btn alt" href="https://t.me/qurilishqaytamobileapp" target="_blank" rel="noopener">Telegram</a><a class="btn alt" href="https://whatsapp.com/channel/0029VbEj7eZC1FuF3RRiTq1M" target="_blank" rel="noopener">WhatsApp</a></div><p class="small" style="text-align:center">${t('chnTxt')}</p>
 <h3>${t('cats')}</h3><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c}">${svg(c)}<span>${t(c)}</span></button>`).join('')}</div>
-<h3>${t('newest')}</h3>${listHtml(rows.filter(r=>!r.done&&!stale(r)).slice(0,6),'empty')}${legalLinks()}<p class="small" style="text-align:center;margin-top:6px">v${APPV}</p>`,
+${(()=>{const tp=rows.filter(r=>!r.done&&!stale(r)&&isTop(r)).slice(0,4);return tp.length?`<h3>★ ${t('topSec')}</h3>${listHtml(tp,'empty')}`:''})()}<h3>${t('newest')}</h3>${listHtml(prio(rows.filter(r=>!r.done&&!stale(r)&&!isTop(r))).slice(0,6),'empty')}${legalLinks()}<p class="small" style="text-align:center;margin-top:6px">v${APPV}</p>`,
 search:()=>smode==='w'?wantsView():`<div class="stack">${segHtml()}<input id="fq" type="search" placeholder="${t('q')}" aria-label="${t('q')}" value="${esc(f.q)}">
 <div class="row"><label>${t('cat')}<select id="fcat"><option value="">${t('all')}</option>${opts(CATS,f.cat,true)}</select></label><label>${t('city')}<select id="fcity"><option value="">${t('all')}</option>${cityOptsAll(f.city)}</select></label></div>
 <div class="row"><label>${t('max')}<input id="fmax" type="number" min="0" inputmode="numeric" value="${esc(f.max)}"></label><label>${t('currency')}<select id="fcur">${curOpts(f.cur||defCur())}</select></label></div><label class="check"><input id="ffree" type="checkbox" ${f.free?'checked':''}>${t('onlyFree')}</label><div id="res">${results()}</div><button class="btn ghost" data-act="ss-save">${t('ssSave')}</button><button class="btn ghost" data-go="wadd">${t('wantCta')}</button></div>`,
@@ -560,11 +586,11 @@ add:()=>user&&quota&&quota.quota<100000&&quota.used>=quota.quota?limitView():!us
 <label>${t('cat')}<select id="pcat">${opts(CATS,'tile',true)}</select></label>
 <div class="row"><label>${t('qty')}<input id="pqty" type="number" min="1" inputmode="numeric"></label><label>${t('unit')}<select id="punit">${opts(['pcs','kg','bag','m2','m'],'pcs',true)}</select></label></div>
 <label>${t('cond')}<select id="pcond">${opts(['new','left','used'],'left',true)}</select></label>
-<label>${t('city')}<select id="pcity">${isAdmin?cityOptsAll():cityOpts(myCountry())}</select></label>
-<div class="row"><label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="pcurrency">${curOpts(defCur())}</select></label></div>
+<label>${t('city')}<select id="pcity">${isAdmin?cityOptsAll(myCity()):cityOpts(myCountry(),myCity())}</select></label>
+<div class="row"><label>${t('price')}<input id="pprice" type="number" min="0" inputmode="numeric"></label><label>${t('currency')}<select id="pcurrency">${curOpts(defCur())}</select></label></div><p class="small" id="phint"></p>
 ${isAdmin?det('padm','Admin: başqası üçün elan',`<div class="adminbox"><span class="small">Boş qoysan, elan öz adınla çıxır. Doldursan, satıcının məlumatı göstərilir.</span><label>Satıcının adı<input id="pperson" maxlength="60"></label><label>Satıcının telefonu<input id="pphone" type="tel"></label><label class="check"><input id="pwa" type="checkbox">Bu nömrədə WhatsApp var</label><label>Satıcının Telegram-ı (boş ola bilər)<input id="ptg"></label></div>`):''}
 <p class="err" id="err" role="alert"></p><button class="btn">${t('publish')}</button></form>`,
-me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p>${myStat()}${qLine()}<button class="btn" data-go="buy">${t('buyBtn')}</button>${sLine()}<button class="btn alt" data-go="buyb">${t('blackBtn')}</button><button class="btn alt" data-go="invite">${t('invTitle')}</button>${stillBlock()}<h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}${det('prof',t('editProf'),`<form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form>`)}${det('favs',t('favTitle')+' ('+rows.filter(r=>favs.has(r.id)).length+')',listHtml(rows.filter(r=>favs.has(r.id)),'favEmpty'))}${det('tgn',t('tgnTitle'),tgnBody())}${det('rev',t('videoTitle'),revCard())}${det('blk',t('mBlockList')+' ('+blocks.length+')',blocksBody())}${det('delacc',t('dTitle'),delAccBody())}${legalLinks()}<button class="btn ghost" data-act="logout">${t('logout')}</button></div>`,
+me:()=>!user?`<div class="stack">${authView()}</div>`:`<div class="stack"><h2>${esc(user.user_metadata?.name)}${tick(user.id)}</h2><p class="small">${esc(user.email)}</p>${myStat()}${qLine()}<button class="btn" data-go="buy">${t('buyBtn')}</button>${sLine()}<button class="btn alt" data-go="buyb">${t('blackBtn')}</button><button class="btn alt" data-go="invite">${t('invTitle')}</button>${stillBlock()}<h3>${t('mine')}</h3>${listHtml(rows.filter(r=>r.owner===user.id),'noMine')}${det('prof',t('editProf'),`<form id="prof" class="stack" novalidate>${contactFields('u',user.user_metadata||{})}<span class="small">${t('profNote')}</span><p class="err" id="err" role="alert"></p><button class="btn alt">${t('save')}</button></form>`)}${det('favs',t('favTitle')+' ('+rows.filter(r=>favs.has(r.id)).length+')',listHtml(rows.filter(r=>favs.has(r.id)),'favEmpty'))}${det('shop',t('shopTitle'),(()=>{loadShop(user.id);const sh=shops[user.id]||{};return `<form id="shopf" class="stack" novalidate>${sh.logo_path?`<img class="shoplogo" src="${esc(shopLogoUrl(sh))}" alt="">`:''}<label>${t('shopName')}<input id="shname" maxlength="60" value="${esc(sh.name||'')}"></label><label>${t('shopAbout')}<textarea id="shabout" maxlength="300" rows="3">${esc(sh.about||'')}</textarea></label><label>${t('shopLogo')}<input id="shlogo" type="file" accept="image/*"></label><p class="err" id="sherr" role="alert"></p><button class="btn alt">${t('save')}</button></form>`})())}${det('tgn',t('tgnTitle'),tgnBody())}${det('rev',t('videoTitle'),revCard())}${det('blk',t('mBlockList')+' ('+blocks.length+')',blocksBody())}${det('delacc',t('dTitle'),delAccBody())}${legalLinks()}<button class="btn ghost" data-act="logout">${t('logout')}</button></div>`,
 detail:()=>{const i=rows.find(x=>x.id===cur);if(!i)return V.home();const tg=(i.tg||'').replace(/^@|^https?:\/\/t\.me\//,''),own=user&&i.owner===user.id;
 return `<div class="stack detail"><button class="btn ghost" data-go="${prev}">← ${t('back')}</button>${gallery(i)}${i.video_url?`<video class="vid" src="${esc(i.video_url)}" controls playsinline preload="metadata"></video>`:''}<h2>${esc(i.name)}</h2><div class="price ${i.price>0?'':'free'}" style="font-size:20px">${money(i)}</div>
 <dl><dt>${t('cat')}</dt><dd>${t(i.cat)}</dd><dt>${t('qty')}</dt><dd>${i.qty} ${t(i.unit)}</dd><dt>${t('cond')}</dt><dd>${t(i.cond)}</dd><dt>${t('city')}</dt><dd>${esc(i.city)}</dd><dt>${t('by')}</dt><dd>${esc(i.person)}${tick(i.owner)}</dd></dl>${(()=>{loadRating(i.owner);return ratings[i.owner]?`<div>${ratingLine(i.owner)}</div>`:''})()}<button class="btn ghost" data-seller="${esc(i.owner)}">${t('sellerBtn')}</button>
@@ -572,7 +598,7 @@ ${i.done?`<p class="note">${t('doneNote')}</p>`:''}${!own&&!i.done?`<button clas
 ${i.wa&&waNum(i.phone).length>=9?`<a class="btn alt" href="https://wa.me/${waNum(i.phone)}" target="_blank" rel="noopener">${t('waBtn')}</a>`:''}${tgOk(tg)?`<a class="btn alt" href="https://t.me/${tg}" target="_blank" rel="noopener">${t('write')}</a>`:''}
 <button class="btn" id="copy" data-num="${esc(i.phone)}">${t('copy')}</button>`}
 <button class="btn ghost favbtn" data-fav="${esc(i.id)}" aria-pressed="${favs.has(i.id)}">${favs.has(i.id)?'♥ '+t('faved'):'♡ '+t('fav')}</button><button class="btn ghost" id="share" data-id="${esc(i.id)}">${t('share')}</button><button class="btn ghost" data-act="shareimg" data-id="${esc(i.id)}">${t('imgBtn')}</button>${tgLink(i)}
-${own?`<button class="btn alt" data-act="done">${t(i.done?'reopen':'doneBtn')}</button>`:''}${own||isAdmin?matchBlock(i):''}
+${own?`<button class="btn alt" data-act="done">${t(i.done?'reopen':'doneBtn')}</button>`:''}${own&&!i.done?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/998507836915?text=${encodeURIComponent(t('topTxt')+i.name+' — '+shareUrl(i))}">★ ${t('topBuy')}</a>`:''}${isAdmin?`<div class="row"><button class="btn ghost" data-act="top" data-d="7" data-id="${esc(i.id)}">★ +7</button><button class="btn ghost" data-act="top" data-d="30" data-id="${esc(i.id)}">★ +30</button><button class="btn ghost" data-act="top" data-d="0" data-id="${esc(i.id)}">★ ✕</button></div>${isTop(i)?`<p class="small">★ ${t('topOn')}: ${new Date(i.top_until).toLocaleDateString()}</p>`:''}`:''}${own||isAdmin?matchBlock(i):''}
 <button class="btn ghost" id="${own?'del':'report'}">${t(own?'del':'report')}</button></div>`}};
 async function refreshAdmin(){
  if(!sb||!user){isAdmin=false;return}
@@ -847,7 +873,7 @@ document.addEventListener('input',e=>{const el=e.target;if(el.id==='cq'){const q
 document.addEventListener('change',e=>{const el=e.target;if(el.id&&el.id.startsWith('cf_')&&calcOpen){clearTimeout(calcTm);calcRun()}});
 
 const sellerPage=id=>{const all=rows.filter(r=>r.owner===id),act=all.filter(r=>!r.done),done=all.length-act.length,nm=(all[0]&&all[0].person)||'—';
- return `<div class="stack"><button class="btn ghost" data-go="${cur?'detail':'home'}">← ${t('back')}</button><h2>${esc(nm)}${tick(id)}</h2>${(()=>{loadRating(id);return ratingCard(id)})()}<p class="impact">${t('sellerActive').replace('{a}','<b>'+act.length+'</b>')}<br>${t('sellerDone').replace('{d}','<b>'+done+'</b>')}</p>${listHtml(act,'sellerEmpty')}</div>`};
+ return `<div class="stack"><button class="btn ghost" data-go="${cur?'detail':'home'}">← ${t('back')}</button>${(()=>{loadShop(id);const sh=shops[id];return sh?`<div class="shopc">${sh.logo_path?`<img src="${esc(shopLogoUrl(sh))}" alt="">`:''}<div><h2>${esc(sh.name)}${tick(id)}</h2><span class="small">${esc(nm)}</span>${sh.about?`<p class="small">${esc(sh.about)}</p>`:''}</div></div>`:`<h2>${esc(nm)}${tick(id)}</h2>`})()}${(()=>{loadRating(id);return ratingCard(id)})()}<p class="impact">${t('sellerActive').replace('{a}','<b>'+act.length+'</b>')}<br>${t('sellerDone').replace('{d}','<b>'+done+'</b>')}</p>${listHtml(act,'sellerEmpty')}</div>`};
 let sellerId='';
 V.seller=()=>sellerPage(sellerId);
 const calcPromo=()=>`<button class="btn ghost" data-go="calc">${t('calcBtn')}</button>`;
@@ -985,7 +1011,7 @@ const APK='https://github.com/turgut2005/qurilis-qayta-app/releases/latest/downl
 let appHide=false;try{appHide=sessionStorage.getItem('noapp')==='1'}catch{}
 const inApk=()=>/;\s*wv\)/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches;
 function bannerRender(){const b=$('getapp');if(!b)return;const show=/Android/i.test(navigator.userAgent)&&!inApk()&&!appHide;b.hidden=!show;if(show)b.innerHTML=`<span>${t('getApp')}</span><a href="${APK}" rel="noopener">${t('getAppBtn')}</a><button type="button" id="getappx" aria-label="x">×</button>`}
-function render(){bannerRender();
+function render(){bannerRender();offSync();
  document.documentElement.lang=['uz','az','tr','ru','en'][L];
  $('brand').textContent=L===0?'QURILISH QAYTA':'QURİLİŞ QAYTA';
  $('lang').value=L;if(window.qqSnowSync)qqSnowSync();
@@ -996,7 +1022,7 @@ const navIdx=p=>{const i=Object.keys(ICON).indexOf(p);return i<0?50:i};
 function slideIn(dir){const v=$('view');if(!v||!v.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  v.animate([{opacity:0,transform:`translateX(${dir*56}px) scale(.985)`},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.22,.8,.26,1)'});
  [...v.firstElementChild?(v.firstElementChild.children||[]):[]].slice(0,9).forEach((c,i)=>c.animate&&c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:70+i*45,easing:'cubic-bezier(.22,.8,.26,1)',fill:'backwards'}))}
-const go=p=>{if(p==='calc'&&page!=='calc'){calcOpen=null;calcOut=null}const old=page,dir=navIdx(p)>=navIdx(old)?1:-1;page=p;render();if(p!==old)slideIn(dir);scrollTo(0,0);if(p==='admin')loadAdmin();if(p==='msg'){loadChats();loadUnread()}if(p!=='chat')clearInterval(chatTimer);if(p==='sadd')loadSq();if(p==='invite')loadRef();if(p==='impact')loadImpact();if(p==='games')loadGames();if(p==='me'||p==='search')loadUserData();if(p==='me')loadBlocks();if(p==='seller'&&sellerId){ratingReq.add(sellerId);loadRating(sellerId,true)}if(p==='add'||p==='me'){loadQuota();if(p==='me')loadMyRev()}};
+const go=p=>{if(p==='calc'&&page!=='calc'){calcOpen=null;calcOut=null}const old=page,dir=navIdx(p)>=navIdx(old)?1:-1;page=p;render();if(p!==old)slideIn(dir);scrollTo(0,0);if(p==='add')priceHint();if(p==='admin')loadAdmin();if(p==='msg'){loadChats();loadUnread()}if(p!=='chat')clearInterval(chatTimer);if(p==='sadd')loadSq();if(p==='invite')loadRef();if(p==='impact')loadImpact();if(p==='games')loadGames();if(p==='me'||p==='search')loadUserData();if(p==='me')loadBlocks();if(p==='seller'&&sellerId){ratingReq.add(sellerId);loadRating(sellerId,true)}if(p==='add'||p==='me'){loadQuota();if(p==='me')loadMyRev()}};
 let fetchTry=0;
 async function fetchRows(){
  if(!rows.length)state='load';
@@ -1022,8 +1048,10 @@ document.addEventListener('click',e=>{if(e.target.id==='getappx'){appHide=true;t
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){if(b.dataset.go==='add'||b.dataset.go==='sadd'){draftBlob=null;draftUrl='';draftExtra=[];draftExtraUrls=[];draftVid=null}go(b.dataset.go)}
- else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:'',max:'',cur:'',free:false};go('search')}
+ else if(b.dataset.cat){f={q:'',cat:b.dataset.cat,city:myCity(),max:'',cur:'',free:false};go('search')}
  else if(b.dataset.open){prev=page;cur=b.dataset.open;seeView(cur);go('detail')}
+ else if(b.dataset.act==='ph-use'){const el=$('pprice');if(el)el.value=b.dataset.v}
+ else if(b.dataset.act==='top'){b.disabled=true;try{const r=await sb.rpc('admin_set_top',{lid:b.dataset.id,days:+b.dataset.d});if(r.error)throw r.error;const x=rows.find(z=>z.id===b.dataset.id);if(x){const d=+b.dataset.d;x.top_until=d<=0?null:new Date(Math.max(Date.now(),x.top_until?new Date(x.top_until).getTime():0)+d*864e5).toISOString()}render()}catch(er){b.disabled=false;b.textContent='✕ '+(er.message||'')}}
  else if(b.dataset.act==='rep-open'){repOpen=!repOpen;const inp=$('cin')?$('cin').value:'';render();if($('cin'))$('cin').value=inp;chatPaint()}
  else if(b.dataset.act==='rep-send'){const why=($('rwhy')||{}).value||'other';b.disabled=true;try{const r=await sb.rpc('report_abuse',{k:'chat',target:chatPeer,cid:chatCur,why});if(r.error)throw r.error;repOpen=false;const inp=$('cin')?$('cin').value:'';render();if($('cin'))$('cin').value=inp;chatPaint();$('cerr').textContent=t('mSent')}catch(e){b.disabled=false;b.textContent=modErr(e)}}
  else if(b.dataset.act==='blk'){if(!blkSure){blkSure=true;b.textContent=t('mSure');return}b.disabled=true;try{const r=await sb.rpc('block_user',{uid:chatPeer});if(r.error)throw r.error;blkSure=false;chats=[];go('msg')}catch(e){b.disabled=false;b.textContent=modErr(e)}}
@@ -1140,9 +1168,11 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{
  const k={fq:'q',fcat:'cat',fcity:'city',fmax:'max',fcur:'cur',ffree:'free'}[e.target.id];
- if(k){f[k]=k==='free'?e.target.checked:e.target.value;$('res').innerHTML=results()}
+ if(k){f[k]=k==='free'?e.target.checked:e.target.value;if(k==='city')store('city',f.city);$('res').innerHTML=results()}
+ if(['pcat','punit','pcity','pcurrency'].includes(e.target.id))priceHint();
 });
 document.addEventListener('change',e=>{
+ if(['pcat','punit','pcity','pcurrency'].includes(e.target.id))priceHint();
  if(e.target.id==='pvid'){const f=e.target.files[0];if(!f){draftVid=null;return}if(videoPick(f,'pvinfo'))draftVid=f;else{draftVid=null;e.target.value=''}}
  if(e.target.id==='pimg2'&&e.target.files.length){
   const files=[...e.target.files].slice(0,3);Promise.all(files.map(f=>new Promise(res=>{const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(bl=>res(bl),'image/jpeg',.72)};im.onerror=()=>res(null);im.src=url}))).then(bls=>{draftExtra=bls.filter(Boolean);draftExtraUrls.forEach(u=>URL.revokeObjectURL(u));draftExtraUrls=draftExtra.map(b=>URL.createObjectURL(b));const el=$('xprev');if(el)el.innerHTML=draftExtraUrls.map(u=>`<img src="${u}" alt="">`).join('')})
@@ -1230,6 +1260,10 @@ document.addEventListener('submit',async e=>{
    stories=[...stories,ins.data];draftBlob=null;draftUrl='';draftVid=null;loadSq();go('home');
   }catch(e){errTxt(e);if(String(e&&e.message).includes('STORY_LIMIT_REACHED')){await loadSq();render()}else if($('err'))show('netErr');if(btn)btn.disabled=false}
   posting=false;
+ }else if(e.target.id==='shopf'){
+  const er=$('sherr'),btn=e.target.querySelector('.btn');btn.disabled=true;er.textContent='';
+  try{let lp=null;const fl=$('shlogo').files[0];if(fl){const bl=await new Promise((res,rej)=>{const u=URL.createObjectURL(fl),im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.8)};im.onerror=()=>rej(new Error('img'));im.src=u});lp=`${user.id}/shop-${Date.now()}.jpg`;const up=await sb.storage.from('photos').upload(lp,bl,{contentType:'image/jpeg'});if(up.error)throw up.error}
+   const r=await sb.rpc('shop_save',{nm:$('shname').value.trim(),ab:$('shabout').value.trim(),lp});if(r.error)throw r.error;await loadShop(user.id,true);const e2=$('sherr');if(e2)e2.textContent=t('shopSaved')}catch(x){er.textContent=modErr(x)}finally{btn.disabled=false}
  }else if(e.target.id==='post'){
   if(posting)return;
   if(!v('pname')||!(+v('pqty')>0)||!draftBlob){show('req');return}
@@ -1245,7 +1279,7 @@ document.addEventListener('submit',async e=>{
    const extra=[];for(let k=0;k<draftExtra.length;k++){const ep=`${user.id}/${Date.now()}-${k+1}.jpg`,eu=await sb.storage.from('photos').upload(ep,draftExtra[k],{contentType:'image/jpeg'});if(eu.error)throw eu.error;extra.push({url:sb.storage.from('photos').getPublicUrl(ep).data.publicUrl,path:ep})}
    const ins=await sb.from('listings').insert({video_url:vid.url,video_path:vid.path,extra_imgs:extra,cat:v('pcat'),name:v('pname'),qty:+v('pqty'),unit:v('punit'),cond:v('pcond'),city:v('pcity'),price:Math.max(0,Math.round(+v('pprice')||0)),currency:CURS.includes(v('pcurrency'))?v('pcurrency'):'UZS',img_url:url,img_path:path,person:meta.name||'',phone:meta.phone||'',tg:tgOk(tgClean(meta.tg))?tgClean(meta.tg):'',wa:meta.wa===true}).select().single();
    if(ins.error){try{await sb.storage.from('photos').remove([path,...extra.map(x=>x.path)])}catch{}await rmVideo(vid.path);throw ins.error}
-   store('cur',v('pcurrency'));loadQuota();rows=[ins.data,...rows];draftBlob=null;draftUrl='';draftExtra=[];draftExtraUrls=[];draftVid=null;prev='me';cur=ins.data.id;go('detail');
+   store('cur',v('pcurrency'));store('city',v('pcity'));loadQuota();rows=[ins.data,...rows];draftBlob=null;draftUrl='';draftExtra=[];draftExtraUrls=[];draftVid=null;prev='me';cur=ins.data.id;go('detail');
   }catch(e){errTxt(e);if(String(e&&e.message).includes('LIMIT_REACHED')){loadQuota();if($('err'))show('limitFull')}else if($('err'))show('netErr');if(btn)btn.disabled=false}
   posting=false;
  }
