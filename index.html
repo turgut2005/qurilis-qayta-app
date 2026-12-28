@@ -552,7 +552,7 @@ const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 const CITYAL={tashkent:'toshkent',fergana:'fargona',samarkand:'samarqand',bukhara:'buxoro',andijan:'andijon',kokand:'qoqon',margilan:'margilon',urgench:'urganch',termez:'termiz',khiva:'xiva',navoi:'navoiy',jizzakh:'jizzax',gulistan:'guliston',baku:'baki',ganja:'gence',sumgait:'sumqayit',shaki:'seki',lankaran:'lenkeran',mingachevir:'mingecevir',shirvan:'sirvan',nukus:'nukus',namangan:'namangan',kattakurgan:'kattaqorgon',shahrisabz:'shahrisabz',kokand2:'qoqon',chirchiq:'chirchiq',angren:'angren',almalyk:'olmaliq',zarafshan:'zarafshon',denau:'denov',kitab:'kitob'};
 const geoMatch=c=>{if(!c)return '';let k=nrm(c);k=CITYAL[k]||k;return [...CITIES,...CITIES_AZ].find(x=>nrm(x)===k)||''};
 const geoCc=()=>geo&&geo.cc||'';
-const geoText=()=>geo?[geo.city,geo.district,geo.region,geo.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '):'';
+const geoText=()=>geo&&geo.src==='gps'?[geo.street,geo.city,geo.district,geo.region,geo.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '):'';
 async function geoFetch(){
  const tryJ=async(u,map)=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)return null;const j=await r.json();return map(j)}catch{return null}finally{clearTimeout(tm)}};
  let g=await tryJ('https://ipwho.is/',j=>j&&j.success!==false&&j.country_code?{cc:j.country_code,country:j.country,region:j.region,city:j.city}:null);
@@ -561,10 +561,10 @@ async function geoFetch(){
 const GEODIST=['district','county','state_district','city_district','municipality','suburb'];
 async function geoRev(lat,lon){
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
- try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&addressdetails=1&accept-language=en&lat=${lat}&lon=${lon}`,{signal:ac.signal});if(!r.ok)throw 0;const j=await r.json(),a=j.address||{};
+ try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=en&lat=${lat}&lon=${lon}`,{signal:ac.signal});if(!r.ok)throw 0;const j=await r.json(),a=j.address||{};
   const cc=(a.country_code||'').toUpperCase();if(!cc)throw 0;
   const city=a.city||a.town||a.village||a.municipality||'',dist=a.district||a.county||a.state_district||a.city_district||'';
-  return{cc,country:a.country||cc,region:a.state||a.province||a.region||'',district:dist,city:city||dist}}
+  const st=[a.road||a.pedestrian||a.footway||a.neighbourhood||a.quarter||a.suburb||'',a.house_number||''].filter(Boolean).join(' ');return{cc,country:a.country||cc,region:a.state||a.province||a.region||'',district:dist,city:city||dist,street:st,full:j.display_name||''}}
  catch{}finally{clearTimeout(tm)}
  const ac2=new AbortController(),t2=setTimeout(()=>ac2.abort(),8000);
  try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`,{signal:ac2.signal});if(!r.ok)return null;const j=await r.json();if(!j.countryCode)return null;return{cc:j.countryCode,country:j.countryName,region:j.principalSubdivision||'',district:'',city:j.city||j.locality||''}}catch{return null}finally{clearTimeout(t2)}}
@@ -580,7 +580,7 @@ async function geoDetect(force,wantGps){
  geoBusy=false;
  if(!g){geoFail=true;if(page==='home')render();return}
  geoFail=false;geo={...g,t:Date.now()};store('geo',geo);
- const m=geoMatch(g.city)||geoMatch(g.district);if(m&&(g.src==='gps'||!load('city',''))){store('city',m);f.city=f.city&&g.src!=='gps'?f.city:m}
+ const m=g.src==='gps'?(geoMatch(g.city)||geoMatch(g.district)):'';if(m){store('city',m);f.city=f.city&&g.src!=='gps'?f.city:m}
  if(langAuto()){const nl=GEOL[g.cc]!==undefined?GEOL[g.cc]:4;if(nl!==L)L=nl}
  render()}
 async function geoAuto(){
@@ -588,7 +588,7 @@ async function geoAuto(){
  try{if(navigator.permissions&&navigator.permissions.query){const st=await navigator.permissions.query({name:'geolocation'});if(st.state==='denied'){geoDetect(false,false);return}}}catch{}
  geoDetect(true,false)}
 let geoFail=false;
-const geoLine=()=>geoOffOn()?`<p class="geo small"><button class="btn ghost" data-act="geo-on">📍 ${t('geoOn')}</button></p>`:`<p class="geo small">📍 <b>${geoBusy?t('geoWait'):geo?esc(geoText()):(geoFail?t('geoFail'):t('geoWait'))}</b>${geo?`<br><span>${geo.src==='gps'?t('geoGps').replace('{a}',geo.acc||'?'):t('geoIp')}</span>`:''}${geoErr==='deny'?`<br><span>${t('geoDeny')}</span>`:''}<br>${!geo||geo.src!=='gps'?`<button class="btn alt" data-act="geo-gps">${t('geoGpsBtn')}</button>`:''}<button class="btn ghost" data-act="geo-ref">${t('geoRef')}</button><button class="btn ghost" data-act="geo-off">${t('geoOff')}</button></p>`;
+const geoLine=()=>geoOffOn()?`<p class="geo small"><button class="btn ghost" data-act="geo-on">📍 ${t('geoOn')}</button></p>`:geo&&geo.src==='gps'?`<p class="geo small">📍 <b>${geoBusy?t('geoWait'):esc(geoText())}</b><br><span>${t('geoGps').replace('{a}',geo.acc||'?')}</span><br><button class="btn ghost" data-act="geo-gps">${t('geoRef')}</button><button class="btn ghost" data-act="geo-off">${t('geoOff')}</button></p>`:`<p class="geo small">${geoBusy?'📍 '+t('geoWait')+'<br>':''}${geoErr==='deny'?`<span>${t('geoDeny')}</span><br>`:''}<button class="btn alt" data-act="geo-gps">${t('geoGpsBtn')}</button><button class="btn ghost" data-act="geo-off">${t('geoOff')}</button></p>`;
 addEventListener('load',()=>setTimeout(geoAuto,400));
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch{}f.city=load('city','');
 const isTop=i=>!!(i.top_until&&new Date(i.top_until)>Date.now());
